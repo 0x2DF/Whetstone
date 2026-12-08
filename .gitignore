@@ -1,0 +1,22 @@
+# Secrets and certificates
+.env
+.env.*
+!.env.example
+*.crt
+*.key
+
+# Dependencies and build output
+node_modules/
+dist/
+.angular/
+coverage/
+*.tsbuildinfo
+__pycache__/
+
+# Local data
+outputs/
+inputs/
+backups/
+
+# Claude Code settings for this PC
+.claude/settings.local.json
