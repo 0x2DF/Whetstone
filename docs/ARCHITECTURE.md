@@ -183,7 +183,7 @@ Done by the API, using `packages/shared`:
 - On start the app asks `GET /me` who is signed in. A 401 goes to sign-in, remembering the view; any other failure keeps the view and offers Retry.
 - A 401 on any later request means the session has expired, and goes to sign-in the same way.
 - Whether the desktop menu is collapsed is kept in `localStorage` under `whetstone.menu`, and each view's filters under `whetstone.filters.words` and `whetstone.filters.phrases`.
-- The collections belong to the signed-in frame, so signing out or an expired session drops them and the next user starts from a fresh load.
+- The collections and the current Practice turn belong to the signed-in frame, so signing out or an expired session drops them and the next user starts from a fresh load.
 - Icons are inline SVG and fonts come from the device, so nothing is fetched from the internet.
 - The sign-in screen, each view and the add and edit dialog are loaded only when needed, which keeps the first download within the build's size budget.
 - The add and edit forms check with the shared schemas before sending, and show the server's messages the same way. The saved entry comes back in the response and goes straight into the loaded collection.

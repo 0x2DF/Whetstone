@@ -81,7 +81,7 @@ Users cannot delete. The plan assumes you delete directly in the database, the s
 
 The check request accepts any word at any time, so a signed-in user could raise a score by sending a known answer again and again. The plan accepts this, because scores are private and there are no leaderboards.
 
-- *Alternative:* remember the drawn word in the session and accept one check for it. It adds state to the practice flow.
+- *Alternative:* remember the drawn word in the session, give it again until it is checked and accept one check for it. This would also stop a reload from skipping a word, which is possible now. It adds state to the practice flow.
 
 ### Two people changing the same entry
 

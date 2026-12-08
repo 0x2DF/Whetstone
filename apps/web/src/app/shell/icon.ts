@@ -7,6 +7,8 @@ const PATHS = {
   quote: 'M5 6h14v10H11l-4 4v-4H5zM9 10h6M9 13h4',
   pencil: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
   plus: 'M12 5v14M5 12h14',
+  correct: 'M4 12.5l5 5L20 6.5',
+  wrong: 'M6 6l12 12M18 6L6 18',
   signOut: 'M10 5H5v14h5M10 12h10m-4-4 4 4-4 4',
   collapse: 'M12 6l-6 6 6 6M19 6l-6 6 6 6',
   expand: 'M5 6l6 6-6 6M12 6l6 6-6 6',

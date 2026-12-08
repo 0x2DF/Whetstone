@@ -10,6 +10,11 @@ export class Words extends Deck<Word> {
   constructor() {
     super('/api/words', 'words');
   }
+
+  /** Practice has changed a score. */
+  setScore(id: number, score: number): void {
+    this.patch(id, { score });
+  }
 }
 
 @Injectable()

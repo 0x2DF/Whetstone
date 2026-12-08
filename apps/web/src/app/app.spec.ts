@@ -51,6 +51,9 @@ async function collection(): Promise<void> {
   await answer('/api/phrases', 200, []);
 }
 
+/** Answers the request Practice makes when it is first shown. */
+const practice = () => answer('/api/practice/next', 200, { clue: null });
+
 /** Starts a navigation, which waits for the guard's question about the session. */
 async function visit(url: string, status = 200, body: object = ME): Promise<void> {
   const navigation = TestBed.inject(Router).navigateByUrl(url);
@@ -100,6 +103,7 @@ describe('signing in', () => {
     await fillIn('reader@example.com', 'a password');
     await answer('/api/auth/login', 200, ME);
     await collection();
+    await practice();
     expect(url()).toBe('/practice');
     expect(find('h1').textContent).toBe('Practice');
   });
@@ -147,6 +151,7 @@ describe('signing in', () => {
     await click(button('Retry'));
     await answer('/api/me', 200, ME);
     await collection();
+    await practice();
     expect(page().textContent).not.toContain('Cannot reach the server');
     expect(page().textContent).toContain('Score 42');
   });
@@ -201,6 +206,7 @@ describe('the menu', () => {
     expect(button('Open menu').getAttribute('aria-expanded')).toBe('true');
 
     await click(find('a[href="/practice"]'));
+    await practice();
     expect(button('Open menu').getAttribute('aria-expanded')).toBe('false');
     expect(url()).toBe('/practice');
   });

@@ -1,0 +1,48 @@
+// Empty, failed and loading, as the views show them.
+
+.empty {
+  color: var(--mat-sys-on-surface-variant);
+  text-align: center;
+
+  button {
+    min-height: 48px;
+  }
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1rem;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-left: 3px solid var(--mat-sys-error);
+
+  button {
+    min-height: 48px;
+    margin-block: 0.5rem;
+  }
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
+
+  span {
+    height: 1rem;
+    border-radius: var(--mat-sys-corner-extra-small);
+    background: var(--mat-sys-surface-container-high);
+
+    &:first-child {
+      width: 40%;
+      height: 2rem;
+    }
+
+    &:last-child {
+      width: 70%;
+    }
+  }
+}
