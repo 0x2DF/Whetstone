@@ -42,6 +42,7 @@ packages/shared/     Zod schemas, types, text normalising, masking
 db/init/             creates the app's database account on first start
 db/migrations/       SQL migrations, applied by the migrate service
 docs/
+.github/workflows/   checks run by GitHub
 compose.yaml         the services
 compose.dev.yaml     opens the database to this PC for development
 Dockerfile           builds the app image
@@ -288,3 +289,5 @@ Also back up the `caddy_data` volume once. Losing it means installing a new cert
 | API integration (real Postgres) | every route, role grants, cascades, score clamping at 0, 100 and the integer maximum, one user cannot change another's data |
 | Component | filters, reveal, search ranking |
 | End to end (Playwright, phone and desktop sizes) | sign in, swipe and arrow keys, search, star, practice, add, edit |
+
+GitHub Actions runs `npm test`, the build and a formatting check of the code on every pull request and every push to `main`, with Postgres started from the Compose files.
