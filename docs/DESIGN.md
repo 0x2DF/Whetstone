@@ -105,9 +105,10 @@ William Shakespeare   ⚠ Author unverified  [Confirm] [Edit]
 |  Score 3                         |     |  You typed: abbhor               |
 |                                  |     |  Answer:    Abhor                |
 |  v. To regard with horror.       |     |                                  |
-|  • I _____ traffic jams.         |     |  Word score 2 · Total 41         |
+|  Examples                        |     |  Word score 2 · Total 41         |
+|  • I _____ traffic jams.         |     |                                  |
+|  Synonyms                        |     |                                  |
 |  detest · loathe                 |     |                                  |
-|                                  |     |                                  |
 | [ Type the word...    ] [Check]  |     |            [ Next › ]            |
 +----------------------------------+     +----------------------------------+
 ```
@@ -178,7 +179,13 @@ Confirm acts at once, for every user, without asking first. The app cannot mark 
 - `Enter` checks; on the result, `Enter` goes to the next word.
 - Next appears only after Check. There is no skip and no way back.
 - Checking an empty input counts as wrong and shows the answer.
-- Check is disabled while the request is in flight, so one answer cannot score twice.
+- Check is disabled while the request is in flight, so one answer cannot score twice. A held `Enter` neither checks the next word nor skips a result.
+- A right answer shows ✓ Correct and the word as it is stored; "You typed" appears only after a wrong one.
+- On a desktop the cursor starts in the box. On a phone it waits for a tap, so the keyboard does not cover the clues.
+- Looking at another view and coming back shows the same word, with anything typed, or the same result. A reload or signing out draws afresh.
+- The new scores show at once in the menu and in Lexicon.
+- If a check cannot be sent, what you typed stays and a short message says so.
+- Practice has no star or edit button: editing would show the word.
 
 ### Add and edit
 

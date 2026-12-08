@@ -7,7 +7,7 @@ import { Shell } from './shell/shell';
 const VIEWS = {
   lexicon: () => import('./entries/lexicon').then((m) => m.Lexicon),
   phraseology: () => import('./entries/phraseology').then((m) => m.Phraseology),
-  practice: () => import('./pages/empty-page').then((m) => m.EmptyPage),
+  practice: () => import('./practice/practice').then((m) => m.Practice),
 };
 
 export const routes: Routes = [

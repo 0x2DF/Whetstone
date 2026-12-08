@@ -21,6 +21,7 @@ import { signInUrl } from '../auth/sign-in-redirect';
 import { Phrases, Words } from '../entries/decks';
 import { Editor } from '../entries/editor';
 import { PAGES } from '../pages';
+import { PracticeState } from '../practice/practice-state';
 import { Icon } from './icon';
 import { rememberCollapsed, wasCollapsed } from './menu-memory';
 
@@ -30,7 +31,7 @@ export const DESKTOP = '(min-width: 840px)';
 @Component({
   selector: 'app-shell',
   imports: [Icon, MatButtonModule, MatSidenavModule, RouterLink, RouterLinkActive, RouterOutlet],
-  providers: [Words, Phrases],
+  providers: [Words, Phrases, PracticeState],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })

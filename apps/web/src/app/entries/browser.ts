@@ -15,7 +15,7 @@ import { Swipe } from './swipe';
   selector: 'app-browser',
   imports: [Icon, MatButtonModule, SearchBox, Swipe],
   templateUrl: './browser.html',
-  styleUrl: './browser.scss',
+  styleUrls: ['./states.scss', './browser.scss'],
   host: { '(document:keydown)': 'key($event)' },
 })
 export class Browser {

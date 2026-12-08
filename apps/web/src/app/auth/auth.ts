@@ -40,6 +40,11 @@ export class Auth {
     this.forget();
   }
 
+  /** Practice has changed the overall score. */
+  setTotalScore(totalScore: number): void {
+    this.user.update((me) => me && { ...me, totalScore });
+  }
+
   /** Nobody is signed in any more. */
   forget(): void {
     this.set(null);

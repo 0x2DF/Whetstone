@@ -1,0 +1,98 @@
+@let turn = state.turn();
+
+@switch (turn.status) {
+  @case ('failed') {
+    <div class="banner" role="alert">
+      <p>Could not load a word.</p>
+      <button mat-stroked-button type="button" (click)="draw()">Retry</button>
+    </div>
+  }
+  @case ('empty') {
+    <p class="empty">Add some words to practise</p>
+  }
+  @case ('asking') {
+    <article>
+      <p class="muted">Score {{ turn.clue.score }}</p>
+      <p>{{ turn.clue.definition }}</p>
+
+      <h3>Examples</h3>
+      <ul>
+        @for (example of turn.clue.examples; track $index) {
+          <li>{{ example }}</li>
+        }
+      </ul>
+
+      @if (turn.clue.synonyms.length) {
+        <h3>Synonyms</h3>
+        <p>{{ turn.clue.synonyms.join(' · ') }}</p>
+      }
+    </article>
+
+    <!-- Everything that could suggest the word is turned off. -->
+    <form class="dock" (submit)="$event.preventDefault(); check()">
+      <input
+        #box
+        type="text"
+        name="answer"
+        placeholder="Type the word..."
+        aria-label="Type the word"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        maxlength="500"
+        [value]="state.draft()"
+        [readOnly]="turn.checking"
+        (input)="state.draft.set(box.value)"
+        (keydown.enter)="ignoreRepeat($event)"
+      />
+      <button mat-flat-button type="submit" [disabled]="turn.checking">Check</button>
+    </form>
+  }
+  @case ('answered') {
+    <!-- Shown below. -->
+  }
+  @default {
+    <div class="skeleton" role="status" aria-label="Loading">
+      <span></span><span></span><span></span>
+    </div>
+  }
+}
+
+<!-- Always in the page, so that screen readers announce what appears in it. -->
+<div role="status">
+  @if (turn.status === 'answered') {
+    <div class="result">
+      <p class="verdict" [class.wrong]="!turn.result.correct">
+        <app-icon [name]="turn.result.correct ? 'correct' : 'wrong'" />
+        {{ turn.result.correct ? 'Correct' : 'Not quite' }}
+      </p>
+      <dl>
+        @if (!turn.result.correct) {
+          <dt>You typed:</dt>
+          <dd>{{ turn.typed.trim() || 'Nothing' }}</dd>
+        }
+        <dt>Answer:</dt>
+        <dd class="answer">{{ turn.result.answer }}</dd>
+      </dl>
+      <p class="muted">
+        Word score {{ turn.result.wordScore }} · Total {{ turn.result.totalScore }}
+      </p>
+    </div>
+  }
+</div>
+
+@if (turn.status === 'answered') {
+  <div class="dock middle">
+    <button
+      #nextButton
+      mat-flat-button
+      type="button"
+      (click)="next()"
+      (keydown.enter)="ignoreRepeat($event)"
+    >
+      Next ›
+    </button>
+  </div>
+}
