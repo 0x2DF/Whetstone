@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the run before it.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # For a database that exists only during this run, so these are not secrets.
+      ADMIN_DB_PASSWORD: ci
+      APP_DB_PASSWORD: ci
+      SESSION_SECRET: ci
+      LAN_ADDRESS: localhost
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      # Compose rather than a service container, so db/init creates the app's account.
+      - run: docker compose -f compose.yaml -f compose.dev.yaml up -d --wait db
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx prettier --check "apps/**/*.{ts,html,scss}" "packages/**/*.ts"

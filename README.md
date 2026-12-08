@@ -131,6 +131,8 @@ Restart both after changing `packages/shared`. The tests need the database start
 npm test
 ```
 
+GitHub runs the tests, the build and a formatting check on every pull request and every push to `main`.
+
 ## Optional setup: starting data
 
 A separate deliverable that loads a spreadsheet of existing words and phrases into the app. It is not needed to run the app and needs Python 3.11.
