@@ -103,9 +103,9 @@ The app runs on a PC and is used on the home Wi-Fi only, over HTTPS provided by 
 
 Build phases and open items are in the [Plan](PLAN.md).
 
-## Separate deliverable: CSV ingestion script
+## Separate deliverable: CSV ingestion scripts
 
-A standalone script, delivered separately from the web app and not a feature of it, takes a CSV file as input and uses the app's API to read and insert words or phrases. It can be run at any time with any of the three files below. It signs in with a normal user account.
+Standalone scripts, delivered separately from the web app and not a feature of it, turn a spreadsheet of existing entries into reviewed CSV files and load them. The load script takes one CSV file and uses the app's API to read and insert words or phrases. It can be run at any time with any of the three files below. It signs in with a normal user account.
 
 | File | Columns | Loads into |
 | --- | --- | --- |
@@ -113,11 +113,11 @@ A standalone script, delivered separately from the web app and not a feature of 
 | Phrases and sayings | Author, Phrase, Interpretation / Context | phrases, type = phrase |
 | Quotes | Author, Phrase, Interpretation / Context | phrases, type = quote |
 
-The lists are incomplete, but the API rejects a blank word, definition or examples, so the script fills every empty field before it inserts a row (see Sources for missing values). A row without the word or phrase text is skipped. The script reads existing entries first and skips ones already in the app, so a second run creates no duplicates. Items inside Examples and Synonyms may use a comma or a semicolon; the script sends them as they are and the API normalizes the separator. It prints a count of rows inserted, skipped and failed.
+The load script only previews unless told to write. It reads existing entries first and skips ones already in the app, so a second run creates no duplicates, and it never changes or deletes an entry. A row without the word or phrase text is skipped. A row with a blank required field or an over-long value is reported as failed, not filled in. Synonyms may use a comma or a semicolon and examples are one per line; the script sends both as they are and the API normalizes them. It prints a count of rows inserted, skipped and failed.
 
-The script works in five steps:
+The work is done in five steps. The lists are incomplete, and the API rejects a blank word, definition or examples, so blanks are filled before review.
 
-1. **Analyze:** parse each sample CSV and report every row that breaks the rules, such as mixed delimiters, blank fields, a missing word, duplicates and stray quotes or encoding problems. Nothing is changed.
+1. **Analyze:** report what in the workbook breaks the rules, such as mixed delimiters, blank fields, a missing word, duplicates and stray quotes or encoding problems (see Sample workbook analysis). Nothing is changed.
 2. **Pre-parse:** normalize delimiters, trim values, drop duplicates and write a review file with a source column.
 3. **Fill:** for blank word fields, look each word up in the Free Dictionary API, then in Datamuse for missing synonyms, then use drafted values for what neither supplies. Every phrase and quote without an interpretation gets a drafted one. For phrases and quotes with no author, suggest an origin and set unverified\_author.
 4. **Review:** the review file is checked and corrected by a person. Nothing unreviewed is inserted.
@@ -125,7 +125,7 @@ The script works in five steps:
 
 An author that cannot be confirmed stays empty and the app shows it as Unknown.
 
-**Sources for missing values.** Definitions, examples and synonyms come first from the [Free Dictionary API](https://dictionaryapi.dev/), which needs no key and returns all three where it has them. Missing synonyms are then requested from [Datamuse](https://www.datamuse.com/api/). Datamuse requires an API key from 1 January 2027, limited to 100,000 requests per day per key, so the script reads the key from an environment variable. Neither service reliably supplies examples for rare words, or interpretations for phrases and quotes, so those are drafted and shown in the review file. No value is inserted without review.
+**Sources for missing values.** Definitions, examples and synonyms come first from the [Free Dictionary API](https://dictionaryapi.dev/), which needs no key and returns all three where it has them. Missing synonyms are then requested from [Datamuse](https://www.datamuse.com/api/). Datamuse requires an API key from 1 January 2027, limited to 100,000 requests per day per key, so the pre-parse script reads the key from an environment variable. Neither service reliably supplies examples for rare words, or interpretations for phrases and quotes, so those are drafted and shown in the review file. No value is inserted without review.
 
 The Etymology and Context columns of the Vocab tab are ignored.
 
