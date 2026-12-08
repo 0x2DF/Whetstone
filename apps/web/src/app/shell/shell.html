@@ -1,0 +1,90 @@
+<mat-sidenav-container>
+  <mat-sidenav
+    id="menu"
+    fixedInViewport
+    [mode]="desktop() ? 'side' : 'over'"
+    [opened]="desktop() || overlayOpen()"
+    (openedChange)="$event || overlayOpen.set(false)"
+    [class.icons-only]="iconsOnly()"
+  >
+    <nav aria-label="Main">
+      @for (page of pages; track page.path) {
+        <a
+          class="item"
+          [routerLink]="page.path"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [attr.title]="iconsOnly() ? page.label : null"
+          (click)="overlayOpen.set(false)"
+        >
+          <app-icon [name]="page.icon" />
+          <span class="label">{{ page.label }}</span>
+        </a>
+      }
+
+      <div class="foot">
+        @if (score() !== undefined) {
+          <p class="score" [attr.title]="iconsOnly() ? 'Score ' + score() : null">
+            <span class="label">Score {{ score() }}</span>
+            @if (iconsOnly()) {
+              <span aria-hidden="true">{{ shortScore() }}</span>
+            }
+          </p>
+        }
+        <button
+          class="item"
+          type="button"
+          [attr.title]="iconsOnly() ? 'Sign out' : null"
+          (click)="signOut()"
+        >
+          <app-icon name="signOut" />
+          <span class="label">Sign out</span>
+        </button>
+        @if (desktop()) {
+          <button
+            class="item toggle"
+            type="button"
+            [attr.aria-expanded]="!iconsOnly()"
+            [attr.title]="iconsOnly() ? 'Expand menu' : null"
+            (click)="toggleCollapsed()"
+          >
+            <app-icon [name]="iconsOnly() ? 'expand' : 'collapse'" />
+            <span class="label">{{ iconsOnly() ? 'Expand menu' : 'Collapse menu' }}</span>
+          </button>
+        }
+      </div>
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <div class="column">
+      <header>
+        @if (!desktop()) {
+          <button
+            mat-icon-button
+            class="open-menu"
+            type="button"
+            aria-label="Open menu"
+            aria-controls="menu"
+            [attr.aria-expanded]="overlayOpen()"
+            (click)="overlayOpen.set(true)"
+          >
+            <app-icon name="menu" />
+          </button>
+        }
+        <h1>{{ heading() }}</h1>
+      </header>
+
+      <main>
+        @if (auth.unreachable()) {
+          <div class="banner" role="alert">
+            <p>Cannot reach the server.</p>
+            <button mat-stroked-button type="button" (click)="retry()">Retry</button>
+          </div>
+        } @else {
+          <router-outlet />
+        }
+      </main>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

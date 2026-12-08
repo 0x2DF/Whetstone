@@ -60,7 +60,7 @@ Everything the app needs to store and serve, with no screens yet.
 
 ### Phase 7: Polish and deployment
 
-- Test on real phones, add the dark theme and check accessibility.
+- Test on real phones and check accessibility in the light and dark themes.
 - Make the app come back by itself after the PC restarts.
 - Nightly database backups with a copy kept off the PC.
 - Finish the README.
@@ -85,7 +85,7 @@ The check request accepts any word at any time, so a signed-in user could raise 
 
 ### Look of the theme
 
-The theme is built on Angular Material so that it does not look generic. The starting direction is slate grey with a warm amber accent, like a blade on a stone, and a serif typeface for the word itself.
+The theme is built on Angular Material so that it does not look generic: slate grey with a warm amber accent, like a blade on a stone, and a serif typeface for the word itself. The plan assumes you are happy with this once you have seen it on your phone. Colours are set in one file, so changing them is easy.
 
 ## Not in version 1
 

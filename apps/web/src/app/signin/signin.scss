@@ -1,0 +1,51 @@
+.banner {
+  display: block;
+  width: 100%;
+  height: clamp(10rem, 34svh, 22rem);
+  object-fit: cover;
+  // Keeps the figures under the arch in view when the picture is cropped.
+  object-position: center 68%;
+  border-bottom: 3px solid var(--mat-sys-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  .banner {
+    filter: brightness(0.8);
+  }
+}
+
+// A phone on its side has no room for both the picture and the form.
+@media (max-height: 30rem) {
+  .banner {
+    display: none;
+  }
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 22rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0.5rem 0 1.5rem;
+  font: 400 2rem/1.2 var(--app-font-entry);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+.error {
+  min-height: 1.5em;
+  margin: 0 0 0.5rem;
+  color: var(--mat-sys-error);
+}
+
+button {
+  height: 48px;
+}

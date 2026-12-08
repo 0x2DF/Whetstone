@@ -14,6 +14,7 @@ Further reading: [Plan](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) ·
 - **Practice:** type the hidden word. Lower-scored words come up more often.
 - **Scores:** a score for each word and an overall score for each user.
 - **Manage:** add and edit words and phrases. Only the administrator deletes them.
+- **Appearance:** light or dark, following the device.
 
 ## Stack
 
@@ -77,7 +78,7 @@ npm run user -- add name@example.com
 New-NetFirewallRule -DisplayName "Whetstone" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 9443 -Profile Private
 ```
 
-Then install the certificate on each device (below) and open `https://` followed by `LAN_ADDRESS` and `:9443`, for example `https://192.168.1.20:9443`. On this PC, <https://localhost:9443> works too. The page says whether the server and database are working.
+Then install the certificate on each device (below) and open `https://` followed by `LAN_ADDRESS` and `:9443`, for example `https://192.168.1.20:9443`. On this PC, <https://localhost:9443> works too. Sign in as one of the users you added.
 
 ### Trusting the certificate
 
