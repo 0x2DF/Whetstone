@@ -1,0 +1,11 @@
+{
+	default_sni {$LAN_ADDRESS}
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$LAN_ADDRESS}, localhost {
+	tls internal
+	reverse_proxy app:3000
+}
