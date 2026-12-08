@@ -135,7 +135,7 @@ GitHub runs the tests, the build and a formatting check on every pull request an
 
 ## Optional setup: starting data
 
-A separate deliverable that loads a spreadsheet of existing words and phrases into the app. It is not needed to run the app and needs Python 3.11.
+A separate deliverable that loads a spreadsheet of existing words and phrases into the app. It is not needed to run the app and needs Python 3.11 or newer.
 
 ### Pre-parse
 
@@ -158,4 +158,31 @@ Check and correct the files in `outputs/review/`. Only reviewed rows should be l
 
 ### Ingestion
 
-The ingestion script adds reviewed rows through the app's API and skips entries that already exist. It is not written yet.
+`scripts/ingest.py` adds the reviewed rows through the app's API. With the app running and a user added, preview a file first. You are asked for that user's email and password.
+
+```powershell
+python scripts/ingest.py words outputs/review/words.csv
+```
+
+The preview changes nothing. It shows how many rows would be inserted or skipped and which would fail. To insert them, add `--write`:
+
+```powershell
+python scripts/ingest.py words outputs/review/words.csv --write
+```
+
+Do the same with `phrases` and `outputs/review/phrases.csv`, then `quotes` and `outputs/review/quotes.csv`.
+
+| Option | Effect |
+| --- | --- |
+| `--write` | Insert the rows |
+| `--url` | Address of the app; `https://localhost:9443` if not given |
+| `--email` | Sign in with this email without being asked for it |
+| `--ca` | The certificate file, if this PC does not [trust it](#trusting-the-certificate) |
+
+Entries already in the app are skipped and never changed, so correcting a CSV file does not update them. Edit those in the app.
+
+The script's tests do not touch the app or your data:
+
+```powershell
+python -m unittest discover -s scripts
+```
