@@ -73,6 +73,18 @@
           </button>
         }
         <h1>{{ heading() }}</h1>
+        @if (adds(); as noun) {
+          <button
+            mat-icon-button
+            class="add"
+            type="button"
+            [attr.aria-label]="'Add ' + noun"
+            [attr.title]="'Add ' + noun"
+            (click)="add()"
+          >
+            <app-icon name="plus" />
+          </button>
+        }
       </header>
 
       <main>

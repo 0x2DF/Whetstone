@@ -51,6 +51,11 @@
       outlined-container-shape: 4px,
     )
   );
+  @include mat.dialog-overrides(
+    (
+      container-shape: 8px,
+    )
+  );
   @include mat.sidenav-overrides(
     (
       container-shape: 0,
@@ -70,4 +75,18 @@ body {
 :focus-visible:not(.mat-mdc-input-element) {
   outline: 2px solid var(--mat-sys-primary);
   outline-offset: 2px;
+}
+
+// The add and edit dialog. Below the desktop breakpoint it fills the screen.
+.entry-dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  height: min(40rem, calc(100dvh - 2rem));
+}
+
+@media (max-width: 839.98px) {
+  .entry-dialog {
+    --mat-dialog-container-shape: 0;
+    width: 100vw;
+    height: 100dvh;
+  }
 }

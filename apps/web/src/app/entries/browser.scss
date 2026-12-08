@@ -46,14 +46,15 @@ article {
   overflow-wrap: anywhere;
 }
 
-.star {
+.actions {
+  display: flex;
   position: absolute;
   top: 0.75rem;
   right: -0.75rem;
+}
 
-  &[aria-pressed='true'] {
-    color: var(--mat-sys-primary);
-  }
+.star[aria-pressed='true'] {
+  color: var(--mat-sys-primary);
 }
 
 .moves {

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { requireSignedIn, requireSignedOut } from './auth/auth.guards';
+import { leaveEditor } from './entries/leave-editor';
 import { HOME, PAGES } from './pages';
 import { Shell } from './shell/shell';
 
@@ -27,6 +28,7 @@ export const routes: Routes = [
         path,
         loadComponent: VIEWS[path],
         title: `${label} · Whetstone`,
+        canDeactivate: [leaveEditor],
       })),
     ],
   },

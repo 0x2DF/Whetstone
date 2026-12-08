@@ -1,0 +1,54 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <header>
+    <button mat-button type="button" [disabled]="busy()" (click)="cancel()">Cancel</button>
+    <h2 mat-dialog-title>{{ title }}</h2>
+    <button mat-flat-button type="submit" [disabled]="busy()">Save</button>
+  </header>
+
+  <mat-dialog-content>
+    @if (failed()) {
+      <p class="problem" role="alert">Could not save. Try again</p>
+    }
+
+    @if (isPhrase) {
+      <mat-radio-group formControlName="type" aria-label="Type">
+        <mat-radio-button value="phrase">Phrase</mat-radio-button>
+        <mat-radio-button value="quote">Quote</mat-radio-button>
+      </mat-radio-group>
+    }
+
+    @for (field of fields; track field.name) {
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>{{ field.label }}</mat-label>
+        @if (field.area) {
+          <textarea
+            matInput
+            cdkTextareaAutosize
+            cdkAutosizeMinRows="2"
+            [formControlName]="field.name"
+            [name]="field.name"
+          ></textarea>
+        } @else {
+          <input
+            matInput
+            autocomplete="off"
+            autocorrect="off"
+            [formControlName]="field.name"
+            [name]="field.name"
+          />
+        }
+        @if (field.hint) {
+          <mat-hint>{{ field.hint }}</mat-hint>
+        }
+        <mat-error>{{ form.controls[field.name]!.errors?.['message'] }}</mat-error>
+      </mat-form-field>
+
+      @if (field.name === head && duplicate(); as existing) {
+        <div class="problem duplicate" role="alert">
+          <span>Already in the list</span>
+          <button mat-button type="button" (click)="showExisting(existing)">Show it</button>
+        </div>
+      }
+    }
+  </mat-dialog-content>
+</form>

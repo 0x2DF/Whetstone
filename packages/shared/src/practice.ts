@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import * as z from './zod.js';
 import { text } from './fields.js';
 
 export const entryIdSchema = z.number().int().positive().max(2147483647);

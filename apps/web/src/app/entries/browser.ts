@@ -1,5 +1,6 @@
-import { Component, effect, input, untracked } from '@angular/core';
+import { Component, effect, inject, input, output, untracked } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { Icon } from '../shell/icon';
 import type { Deck } from './deck';
 import type { Searchable } from './search';
@@ -8,7 +9,7 @@ import { Swipe } from './swipe';
 
 /**
  * What the Lexicon and Phraseology views share: search, filters, moving and starring.
- * The view supplies the entry itself as content.
+ * The view supplies the entry itself as content, and opens the form to add or edit.
  */
 @Component({
   selector: 'app-browser',
@@ -25,6 +26,10 @@ export class Browser {
   /** The names of the two fields that can be hidden. */
   readonly head = input.required<string>();
   readonly meaning = input.required<string>();
+  readonly add = output();
+  readonly edit = output();
+
+  private readonly dialog = inject(MatDialog);
 
   constructor() {
     // A new entry is read from the top.
@@ -40,6 +45,8 @@ export class Browser {
 
   protected key(event: KeyboardEvent): void {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    // Nothing behind a dialog moves.
+    if (this.dialog.openDialogs.length) return;
     const target = event.target as HTMLElement;
     // Not while typing, nor while the phone menu or a pop-up has the focus.
     if (target.closest('input, textarea, select, [contenteditable], .mat-drawer-over')) return;

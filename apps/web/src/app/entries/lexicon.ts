@@ -3,6 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { mask } from '@whetstone/shared';
 import { Browser } from './browser';
 import { Words } from './decks';
+import { Editor } from './editor';
 import { revealed } from './revealed';
 import type { Searchable } from './search';
 
@@ -12,6 +13,8 @@ import type { Searchable } from './search';
   template: `
     <app-browser
       [deck]="words"
+      (add)="editor.open(words)"
+      (edit)="editor.open(words, words.current())"
       [searchable]="searchable()"
       noun="words"
       head="word"
@@ -56,6 +59,7 @@ import type { Searchable } from './search';
 export class Lexicon {
   protected readonly words = inject(Words);
   protected readonly shown = revealed(this.words);
+  protected readonly editor = inject(Editor);
 
   /** The word on screen, masked wherever it appears while it is hidden. */
   protected readonly view = computed(() => {

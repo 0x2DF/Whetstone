@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import * as z from './zod.js';
 import { matchKey } from './text.js';
 
 const missing = (issue: { input?: unknown }) =>

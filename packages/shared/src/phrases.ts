@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import * as z from './zod.js';
 import { keyText, requiredText, text } from './fields.js';
 
 const phraseFields = {

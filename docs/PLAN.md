@@ -83,6 +83,13 @@ The check request accepts any word at any time, so a signed-in user could raise 
 
 - *Alternative:* remember the drawn word in the session and accept one check for it. It adds state to the practice flow.
 
+### Two people changing the same entry
+
+The edit form starts from the list loaded when the app opened, and saving replaces the whole entry. If someone else has edited it since, their change is lost without a word. The plan accepts this for a few users at home.
+
+- *Alternative:* fetch the entry again when the form opens. It is a small change, and narrows the gap to the time the form is open.
+- *Alternative:* give each entry a version and refuse a save made from an old one. Nothing is lost, but it adds a column and a way to settle the conflict.
+
 ### Look of the theme
 
 The theme is built on Angular Material so that it does not look generic: slate grey with a warm amber accent, like a blade on a stone, and a serif typeface for the word itself. The plan assumes you are happy with this once you have seen it on your phone. Colours are set in one file, so changing them is easy.
