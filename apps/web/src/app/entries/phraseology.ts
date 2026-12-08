@@ -3,6 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { mask } from '@whetstone/shared';
 import { Browser } from './browser';
 import { Phrases } from './decks';
+import { Editor } from './editor';
 import { revealed } from './revealed';
 import type { Searchable } from './search';
 
@@ -12,6 +13,8 @@ import type { Searchable } from './search';
   template: `
     <app-browser
       [deck]="phrases"
+      (add)="editor.open(phrases)"
+      (edit)="editor.open(phrases, phrases.current())"
       [searchable]="searchable()"
       noun="phrases"
       head="phrase"
@@ -35,6 +38,14 @@ import type { Searchable } from './search';
               (click)="phrases.confirmAuthor(entry.id)"
             >
               Confirm
+            </button>
+            <button
+              mat-stroked-button
+              type="button"
+              class="reveal"
+              (click)="editor.open(phrases, phrases.current())"
+            >
+              Edit
             </button>
           </div>
         }
@@ -68,8 +79,8 @@ import type { Searchable } from './search';
       gap: 0.5rem;
       min-height: 2rem;
       margin-bottom: 0.5rem;
-      // Room for the star.
-      padding-right: 3rem;
+      // Room for the star and the pencil.
+      padding-right: 5.5rem;
     }
 
     .chip {
@@ -100,6 +111,7 @@ import type { Searchable } from './search';
 export class Phraseology {
   protected readonly phrases = inject(Phrases);
   protected readonly shown = revealed(this.phrases);
+  protected readonly editor = inject(Editor);
 
   /** The entry on screen, with the phrase masked wherever it appears while hidden. */
   protected readonly view = computed(() => {

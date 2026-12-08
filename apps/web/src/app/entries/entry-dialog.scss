@@ -1,0 +1,71 @@
+// On a phone the dialog fills the screen; styles.scss sizes the pane.
+:host,
+form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+// Cancel and Save sit at the top, where a phone keyboard cannot cover them.
+header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+
+  button {
+    flex: none;
+    min-height: 48px;
+  }
+}
+
+h2[mat-dialog-title] {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+
+  // Material adds a spacer above the baseline of a title.
+  &::before {
+    content: none;
+  }
+}
+
+mat-dialog-content.mat-mdc-dialog-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: none;
+  min-height: 0;
+  margin: 0;
+  padding: 1rem;
+}
+
+// Fields keep their height and the content scrolls.
+mat-dialog-content > * {
+  flex: none;
+}
+
+mat-radio-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.problem {
+  margin: 0;
+  color: var(--mat-sys-error);
+}
+
+.duplicate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  button {
+    min-height: 48px;
+  }
+}

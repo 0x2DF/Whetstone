@@ -19,6 +19,7 @@ import { filter, map } from 'rxjs';
 import { Auth } from '../auth/auth';
 import { signInUrl } from '../auth/sign-in-redirect';
 import { Phrases, Words } from '../entries/decks';
+import { Editor } from '../entries/editor';
 import { PAGES } from '../pages';
 import { Icon } from './icon';
 import { rememberCollapsed, wasCollapsed } from './menu-memory';
@@ -39,6 +40,7 @@ export class Shell {
   private readonly snackBar = inject(MatSnackBar);
   private readonly words = inject(Words);
   private readonly phrases = inject(Phrases);
+  private readonly editor = inject(Editor);
 
   protected readonly pages = PAGES;
 
@@ -65,9 +67,17 @@ export class Shell {
     ),
     { initialValue: this.router.url },
   );
-  protected readonly heading = computed(
-    () => PAGES.find((page) => this.url().startsWith(`/${page.path}`))?.label,
+  private readonly page = computed(() =>
+    PAGES.find((page) => this.url().startsWith(`/${page.path}`)),
   );
+  protected readonly heading = computed(() => this.page()?.label);
+  /** What the button beside the heading adds, once the view has its list. */
+  protected readonly adds = computed(() => {
+    const path = this.page()?.path;
+    if (path === 'lexicon' && this.words.state() === 'ready') return 'word';
+    if (path === 'phraseology' && this.phrases.state() === 'ready') return 'phrase';
+    return null;
+  });
 
   protected readonly score = computed(() => this.auth.me()?.totalScore);
   /** Short enough for the icon strip even at the largest score. */
@@ -97,6 +107,11 @@ export class Shell {
   protected toggleCollapsed(): void {
     this.collapsed.update((collapsed) => !collapsed);
     rememberCollapsed(this.collapsed());
+  }
+
+  protected add(): void {
+    if (this.adds() === 'word') void this.editor.open(this.words);
+    else void this.editor.open(this.phrases);
   }
 
   protected async retry(): Promise<void> {

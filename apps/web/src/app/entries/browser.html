@@ -7,7 +7,10 @@
   }
   @case ('ready') {
     @if (deck().entries().length === 0) {
-      <p class="empty">No {{ noun() }} yet</p>
+      <div class="empty">
+        <p>No {{ noun() }} yet</p>
+        <button mat-stroked-button type="button" (click)="add.emit()">Add {{ head() }}</button>
+      </div>
     } @else {
       <app-search-box [entries]="searchable()" (chosen)="deck().show($event)" />
 
@@ -39,16 +42,21 @@
       <div class="stage" (appSwipe)="deck().move($event)">
         @if (deck().current(); as entry) {
           <article>
-            <button
-              mat-icon-button
-              type="button"
-              class="star"
-              aria-label="Star"
-              [attr.aria-pressed]="entry.starred"
-              (click)="deck().toggleStar()"
-            >
-              <app-icon name="star" [filled]="entry.starred" />
-            </button>
+            <div class="actions">
+              <button
+                mat-icon-button
+                type="button"
+                class="star"
+                aria-label="Star"
+                [attr.aria-pressed]="entry.starred"
+                (click)="deck().toggleStar()"
+              >
+                <app-icon name="star" [filled]="entry.starred" />
+              </button>
+              <button mat-icon-button type="button" aria-label="Edit" (click)="edit.emit()">
+                <app-icon name="pencil" />
+              </button>
+            </div>
             <ng-content />
           </article>
 

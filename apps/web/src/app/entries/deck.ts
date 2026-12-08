@@ -36,9 +36,9 @@ export abstract class Deck<T extends { id: number; starred: boolean }> {
 
   protected constructor(
     readonly url: string,
-    private readonly name: 'words' | 'phrases',
+    readonly kind: 'words' | 'phrases',
   ) {
-    this.chosen = signal(rememberedFilters(name));
+    this.chosen = signal(rememberedFilters(kind));
     this.filters = this.chosen.asReadonly();
   }
 
@@ -97,9 +97,35 @@ export abstract class Deck<T extends { id: number; starred: boolean }> {
     this.currentId.set(id);
   }
 
+  /** Adds an entry, or changes the one with this id. Throws when the server refuses. */
+  async save(input: object, id?: number): Promise<void> {
+    if (id === undefined) {
+      const added = await firstValueFrom(this.http.post<T>(this.url, input));
+      // Next to the entry on screen, and shown in its place.
+      this.order.update((order) => {
+        const at = order.findIndex((entry) => entry.id === this.currentId());
+        const after = at < 0 ? order.length : at + 1;
+        return [...order.slice(0, after), added, ...order.slice(after)];
+      });
+      this.currentId.set(added.id);
+      return;
+    }
+    try {
+      const saved = await firstValueFrom(this.http.put<T>(`${this.url}/${id}`, input));
+      // Not the star: it may have changed while this was on its way.
+      const { starred, ...changes } = saved;
+      this.patch(id, changes as unknown as Partial<T>);
+    } catch (error) {
+      if (error instanceof HttpErrorResponse && error.status === 404) {
+        this.report(error, 'Could not save the entry');
+      }
+      throw error;
+    }
+  }
+
   toggleFilter(filter: keyof Filters): void {
     this.chosen.update((filters) => ({ ...filters, [filter]: !filters[filter] }));
-    rememberFilters(this.name, this.chosen());
+    rememberFilters(this.kind, this.chosen());
     if (filter !== 'priorityOnly') return;
     const current = this.current();
     if (!current) this.showFirst();

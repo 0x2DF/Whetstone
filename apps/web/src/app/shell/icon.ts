@@ -6,6 +6,7 @@ const PATHS = {
   book: 'M12 6c-2-1.5-5-2-8-1v13c3-1 6-.5 8 1 2-1.5 5-2 8-1V5c-3-1-6-.5-8 1zm0 0v13',
   quote: 'M5 6h14v10H11l-4 4v-4H5zM9 10h6M9 13h4',
   pencil: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+  plus: 'M12 5v14M5 12h14',
   signOut: 'M10 5H5v14h5M10 12h10m-4-4 4 4-4 4',
   collapse: 'M12 6l-6 6 6 6M19 6l-6 6 6 6',
   expand: 'M5 6l6 6-6 6M12 6l6 6-6 6',

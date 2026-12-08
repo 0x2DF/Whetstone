@@ -45,7 +45,7 @@ Breakpoint: 840px. Below it is the phone layout.
 
 The menu holds Lexicon, Phraseology, Practice, the overall score and Sign out. On a desktop it ends with a button that collapses or expands it. The icon strip shows the score in short form (12K), and names each icon on hover.
 
-Each view has its name as a heading. On a phone the menu button sits beside it.
+Each view has its name as a heading. On a phone the menu button sits beside it. In Lexicon and Phraseology an add button (＋) ends the heading row, and the entry on screen has an edit button (✎) beside its star.
 
 "Lexicon" and "Phraseology" are the names shown on screen. Data, API and code use `words` and `phrases`. Single entries are still called words, phrases and quotes ("Add word", "No phrases yet").
 
@@ -79,9 +79,9 @@ A word with no synonyms shows no Synonyms heading. The arrows and Shuffle stay a
 
 ```
 +-------------+------------------------------------------+
-| Lexicon     |  [ Search...                ]      [＋]  |
-| Phraseology |  (★ Priority) (Hide def) (Hide word)     |
-| Practice    |                                          |
+| Lexicon     |  Lexicon                             ＋  |
+| Phraseology |  [ Search...                          ]  |
+| Practice    |  (★ Priority) (Hide def) (Hide word)     |
 |             |  Abhor                             ★  ✎  |
 | Score 42    |  Score 3                                 |
 | Sign out    |  v. To regard with horror.   ...         |
@@ -187,16 +187,22 @@ Confirm acts at once, for every user, without asking first. The app cannot mark 
 | Word | Word, Definition, Examples (one per line), Synonyms (optional; comma or semicolon) |
 | Phrase | Type, Author (optional), Phrase, Interpretation |
 
-- Required fields show an inline message when blank.
+- Cancel and Save are at the top of the dialog, where a phone keyboard cannot cover them.
+- Adding starts with the cursor in the first field. Editing does not, so no keyboard opens until you tap.
+- A new entry is a phrase unless you choose Quote.
+- Required fields show an inline message when blank, and over-long values say the limit.
 - A duplicate shows "Already in the list" with a link to that entry.
-- Cancelling with unsaved changes asks first.
+- Cancelling with unsaved changes asks first, however you leave: Cancel, `Esc`, a click outside, the link to a duplicate or the phone's back button. Reloading or closing the tab brings up the browser's own warning, where the browser supports it.
+- A saved entry is on screen at once. A new one takes the place after the entry you were on; under Priority only it reads "Not starred".
+- Editing shows every field, including ones a hide filter is hiding.
+- If saving fails, the dialog stays with what you typed.
 
 ## States
 
 | Situation | What shows |
 | --- | --- |
 | Loading | Skeleton of the entry |
-| No entries | "No words yet" and an Add button |
+| No entries | "No words yet" and an Add word button |
 | Priority only, nothing starred | "Nothing starred yet" and a button to turn the filter off |
 | Search finds nothing | "No matches" |
 | Practice with no words | "Add some words to practise" |

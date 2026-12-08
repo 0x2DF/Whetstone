@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import * as z from './zod.js';
 import { keyText, requiredText, textOrList } from './fields.js';
 import { normalizeExamples, normalizeSynonyms } from './text.js';
 

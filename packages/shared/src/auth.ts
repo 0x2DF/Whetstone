@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import * as z from './zod.js';
 import { text } from './fields.js';
 
 export const loginSchema = z.object({
