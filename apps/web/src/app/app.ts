@@ -1,14 +1,9 @@
-import { httpResource } from '@angular/common/http';
 import { Component } from '@angular/core';
-import { healthSchema } from '@whetstone/shared';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.html',
-  styleUrl: './app.scss',
+  imports: [RouterOutlet],
+  template: '<router-outlet />',
 })
-export class App {
-  protected readonly health = httpResource(() => '/api/health', {
-    parse: (body) => healthSchema.parse(body),
-  });
-}
+export class App {}

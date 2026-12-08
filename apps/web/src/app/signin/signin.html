@@ -1,0 +1,43 @@
+<!-- Raphael, The School of Athens. Decoration only, so it has no description. -->
+<img class="banner" src="school-of-athens.jpg" alt="" width="1280" height="800" />
+
+<main>
+  <img src="favicon.svg" alt="" width="56" height="56" />
+  <h1>Whetstone</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input
+        matInput
+        formControlName="email"
+        type="email"
+        name="email"
+        autocomplete="username"
+        autocapitalize="none"
+        spellcheck="false"
+        maxlength="320"
+        required
+      />
+      <mat-error>Enter your email</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        formControlName="password"
+        type="password"
+        name="password"
+        autocomplete="current-password"
+        maxlength="200"
+        required
+      />
+      <mat-error>Enter your password</mat-error>
+    </mat-form-field>
+
+    <p class="error" role="alert">{{ error() }}</p>
+
+    <button mat-flat-button type="submit" [disabled]="busy()">Sign in</button>
+  </form>
+</main>

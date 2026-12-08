@@ -1,0 +1,103 @@
+import { BreakpointObserver } from '@angular/cdk/layout';
+import {
+  afterRenderEffect,
+  Component,
+  computed,
+  inject,
+  linkedSignal,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSidenavContainer, MatSidenavModule } from '@angular/material/sidenav';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
+import { Auth } from '../auth/auth';
+import { signInUrl } from '../auth/sign-in-redirect';
+import { PAGES } from '../pages';
+import { Icon } from './icon';
+import { rememberCollapsed, wasCollapsed } from './menu-memory';
+
+export const DESKTOP = '(min-width: 840px)';
+
+/** The frame around every signed-in view: the menu and the page heading. */
+@Component({
+  selector: 'app-shell',
+  imports: [Icon, MatButtonModule, MatSidenavModule, RouterLink, RouterLinkActive, RouterOutlet],
+  templateUrl: './shell.html',
+  styleUrl: './shell.scss',
+})
+export class Shell {
+  protected readonly auth = inject(Auth);
+  private readonly router = inject(Router);
+  private readonly snackBar = inject(MatSnackBar);
+
+  protected readonly pages = PAGES;
+
+  protected readonly desktop = toSignal(
+    inject(BreakpointObserver)
+      .observe(DESKTOP)
+      .pipe(map((state) => state.matches)),
+    { requireSync: true },
+  );
+
+  private readonly collapsed = signal(wasCollapsed());
+  /** Only a wide screen has the icon strip; the phone overlay is always full. */
+  protected readonly iconsOnly = computed(() => this.desktop() && this.collapsed());
+  /** The phone overlay. It starts closed, also after the screen changes size. */
+  protected readonly overlayOpen = linkedSignal({
+    source: this.desktop,
+    computation: () => false,
+  });
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+  protected readonly heading = computed(
+    () => PAGES.find((page) => this.url().startsWith(`/${page.path}`))?.label,
+  );
+
+  protected readonly score = computed(() => this.auth.me()?.totalScore);
+  /** Short enough for the icon strip even at the largest score. */
+  protected readonly shortScore = computed(() =>
+    new Intl.NumberFormat('en', { notation: 'compact' }).format(this.score() ?? 0),
+  );
+
+  private readonly container = viewChild.required(MatSidenavContainer);
+
+  constructor() {
+    // Material does not notice by itself that the menu changed width.
+    afterRenderEffect(() => {
+      this.iconsOnly();
+      this.container().updateContentMargins();
+    });
+  }
+
+  protected toggleCollapsed(): void {
+    this.collapsed.update((collapsed) => !collapsed);
+    rememberCollapsed(this.collapsed());
+  }
+
+  protected async retry(): Promise<void> {
+    if ((await this.auth.load()) === 'signed-out') {
+      await this.router.navigateByUrl(signInUrl(this.router, this.router.url));
+    }
+  }
+
+  protected async signOut(): Promise<void> {
+    this.overlayOpen.set(false);
+    try {
+      await this.auth.signOut();
+    } catch {
+      this.snackBar.open('Could not sign out. Try again', 'Close', { duration: 5000 });
+      return;
+    }
+    await this.router.navigateByUrl('/signin');
+  }
+}

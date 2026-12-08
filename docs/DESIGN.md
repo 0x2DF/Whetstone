@@ -15,10 +15,12 @@ Angular Material and CDK supply the behaviour: the phone menu overlay, dialogs a
 | Element | Direction |
 | --- | --- |
 | Colour | Slate grey surfaces with one warm amber accent |
-| Type | Serif for the word or phrase, sans-serif for everything else |
+| Type | Serif for the word or phrase and the name on the sign-in screen, sans-serif for everything else; only fonts already on the device |
 | Shape | Flatter, tighter corners than the Material default; thin rules instead of heavy shadows |
 | Modes | Light and dark follow the system setting |
-| Icon | A website favicon in the accent colour |
+| Icon | A website favicon, for now an armillary sphere drawn like an old engraving: black ink on parchment |
+
+The amber is darker in light mode and brighter in dark mode, so that text stays readable in both.
 
 ## Routes
 
@@ -41,7 +43,9 @@ Breakpoint: 840px. Below it is the phone layout.
 | Content | Centred column, max about 640px | Full width, single column |
 | Remembered | Open or collapsed, in `localStorage` | Always starts closed |
 
-The menu holds Lexicon, Phraseology, Practice, the overall score and Sign out.
+The menu holds Lexicon, Phraseology, Practice, the overall score and Sign out. On a desktop it ends with a button that collapses or expands it. The icon strip shows the score in short form (12K), and names each icon on hover.
+
+Each view has its name as a heading. On a phone the menu button sits beside it.
 
 "Lexicon" and "Phraseology" are the names shown on screen. Data, API and code use `words` and `phrases`. Single entries are still called words, phrases and quotes ("Add word", "No phrases yet").
 
@@ -108,6 +112,13 @@ William Shakespeare   ⚠ Author unverified  [Confirm] [Edit]
 ```
 
 ## Interactions
+
+### Signing in and out
+
+- Above the form is a banner of Raphael's *The School of Athens*, dimmed a little in dark mode and left out when the screen is very short, such as a phone on its side. It appears on this screen only, so that its colours never compete with an entry.
+- Sign-in asks for email and password, and says when they are wrong, when there have been too many attempts or when the server cannot be reached.
+- Someone already signed in skips the sign-in screen.
+- If signing out fails, you stay signed in and a short message says so.
 
 ### Moving between entries
 

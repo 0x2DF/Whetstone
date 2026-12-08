@@ -42,6 +42,7 @@ packages/shared/     Zod schemas, types, text normalising, masking
 db/init/             creates the app's database account on first start
 db/migrations/       SQL migrations, applied by the migrate service
 docs/
+assets/              original pictures and spare icons; the app serves its own copies
 .github/workflows/   checks run by GitHub
 compose.yaml         the services
 compose.dev.yaml     opens the database to this PC for development
@@ -177,6 +178,14 @@ Done by the API, using `packages/shared`:
 - Examples: accept a list or one per line; trim, drop blanks and duplicates, store one per line. Never split on commas or semicolons.
 - Longest values, in characters: word 100, phrase 600, author 200, synonyms 2000, definition, interpretation and examples 5000. The limits on words and phrases keep their unique keys small enough for Postgres to index.
 
+## Web app
+
+- On start the app asks `GET /me` who is signed in. A 401 goes to sign-in, remembering the view; any other failure keeps the view and offers Retry.
+- A 401 on any later request means the session has expired, and goes to sign-in the same way.
+- Whether the desktop menu is collapsed is kept in `localStorage` under `whetstone.menu`.
+- Icons are inline SVG and fonts come from the device, so nothing is fetched from the internet.
+- The sign-in screen is loaded only when needed, which keeps the first download within the build's size budget.
+
 ## Search and ordering
 
 The client loads the whole collection when the app starts, then shuffles, searches and filters in memory. At a few thousand entries or fewer this is a small download and search is instant. Match order and the suggestion list are described in [Design](DESIGN.md#search).
@@ -287,7 +296,7 @@ Also back up the `caddy_data` volume once. Losing it means installing a new cert
 | --- | --- |
 | Unit (`packages/shared`) | match keys, normalising, masking |
 | API integration (real Postgres) | every route, role grants, cascades, score clamping at 0, 100 and the integer maximum, one user cannot change another's data |
-| Component | filters, reveal, search ranking |
+| Component | sign-in, session expiry, menu, filters, reveal, search ranking |
 | End to end (Playwright, phone and desktop sizes) | sign in, swipe and arrow keys, search, star, practice, add, edit |
 
 GitHub Actions runs `npm test`, the build and a formatting check of the code on every pull request and every push to `main`, with Postgres started from the Compose files.

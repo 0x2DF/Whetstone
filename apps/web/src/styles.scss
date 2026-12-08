@@ -1,8 +1,73 @@
+@use '@angular/material' as mat;
+
+// Slate grey surfaces with one warm amber accent. Each pair is light mode, then dark.
 :root {
   color-scheme: light dark;
-  font-family: system-ui, sans-serif;
+  --app-font-entry: Georgia, 'Iowan Old Style', 'Noto Serif', serif;
+
+  @include mat.theme(
+    (
+      color: (
+        theme-type: color-scheme,
+        primary: mat.$orange-palette,
+      ),
+      typography: (
+        plain-family: 'system-ui, sans-serif',
+        brand-family: 'system-ui, sans-serif',
+      ),
+      density: 0,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: light-dark(#8f5400, #f0b04a),
+      on-primary: light-dark(#ffffff, #2b1a00),
+      primary-container: light-dark(#f7e3bd, #4a3510),
+      on-primary-container: light-dark(#2b1a00, #ffe3b0),
+      background: light-dark(#f4f6f8, #161b21),
+      on-background: light-dark(#1c242c, #e3e8ee),
+      surface: light-dark(#f4f6f8, #161b21),
+      surface-container-lowest: light-dark(#ffffff, #10141a),
+      surface-container-low: light-dark(#eaeef2, #1c232b),
+      surface-container: light-dark(#e6eaee, #1f262f),
+      surface-container-high: light-dark(#dce2e8, #29323c),
+      surface-container-highest: light-dark(#d3dae1, #333d48),
+      on-surface: light-dark(#1c242c, #e3e8ee),
+      on-surface-variant: light-dark(#475360, #aeb9c4),
+      outline: light-dark(#6b7783, #84909c),
+      outline-variant: light-dark(#c6ced6, #38424d),
+      corner-extra-small: 3px,
+      corner-small: 4px,
+      corner-medium: 6px,
+      corner-large: 8px,
+    )
+  );
+
+  // Tighter corners than the Material default.
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 4px,
+      outlined-container-shape: 4px,
+    )
+  );
+  @include mat.sidenav-overrides(
+    (
+      container-shape: 0,
+      container-background-color: var(--mat-sys-surface-container-low),
+    )
+  );
 }
 
 body {
   margin: 0;
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-large);
+}
+
+// Material form fields draw their own focus ring.
+:focus-visible:not(.mat-mdc-input-element) {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 2px;
 }
