@@ -10,7 +10,7 @@ Further reading: [Plan](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) ·
 - **Phraseology:** phrases and quotes with author and interpretation; unconfirmed authors are marked.
 - **Navigate:** swipe on a phone; arrow keys or click on a desktop.
 - **Search:** suggestions appear as you type, with matching letters highlighted.
-- **Filters:** show starred entries only, or hide the word or its meaning and reveal it when ready.
+- **Filters:** show starred entries only, or hide the word or its meaning and reveal it when ready. Each view remembers them.
 - **Practice:** type the hidden word. Lower-scored words come up more often.
 - **Scores:** a score for each word and an overall score for each user.
 - **Manage:** add and edit words and phrases. Only the administrator deletes them.

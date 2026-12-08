@@ -55,7 +55,7 @@ Each view has its name as a heading. On a phone the menu button sits beside it.
 +----------------------------------+
 | ☰  Lexicon                   ＋  |
 | [ Search...                    ] |
-| (★ Priority) (Hide def) (Hide w) |
+| ★ Priority  Hide def  Hide word  |
 +----------------------------------+
 |  Abhor                    ★  ✎   |
 |  Score 3                         |
@@ -69,10 +69,11 @@ Each view has its name as a heading. On a phone the menu button sits beside it.
 |  detest · loathe                 |
 +----------------------------------+
 |      ‹       Shuffle       ›     |
+|              12 of 571           |
 +----------------------------------+
 ```
 
-A word with no synonyms shows no Synonyms heading.
+A word with no synonyms shows no Synonyms heading. The arrows and Shuffle stay at the bottom of the screen while a long entry scrolls.
 
 ### Lexicon, desktop
 
@@ -126,18 +127,20 @@ William Shakespeare   ⚠ Author unverified  [Confirm] [Edit]
 - Desktop: `←` and `→`, or click the arrows. `s` stars. Keys are ignored while typing in a field.
 - The arrows stay visible on phones, for people who cannot swipe and for screen readers.
 - Swipes that start at the screen edge are left to the browser's back gesture.
-- Moving wraps at both ends.
+- Moving wraps at both ends. Under Shuffle, the position ("12 of 571") counts the entries that pass the filters.
+- Switching between views keeps your place. A reload shuffles again.
+- Swipes are also ignored while the page is zoomed in.
 
 ### Search
 
-Search runs on the client and updates as you type, ignoring case and accents.
+Search runs on the client and updates as you type, ignoring case and accents. Curly and straight quote marks match each other, because phone keyboards type the curly ones.
 
 | View | Matches, in the order listed |
 | --- | --- |
 | Lexicon | word, then definition, then synonyms |
 | Phraseology | phrase, then author, then interpretation |
 
-Within each group, matches at the start of the text come first. An entry appears once, in its highest group.
+Within each group, matches at the start of the text come first, then alphabetical order. An entry appears once, in its highest group. The list stops at 50 and asks you to keep typing.
 
 Each suggestion has two lines: the word or phrase, and a preview. The typed letters are highlighted and the rest is greyed.
 
@@ -152,14 +155,22 @@ Each suggestion has two lines: the word or phrase, and a preview. The typed lett
 - The preview is the definition (or interpretation), cut to one line to fit the screen.
 - When the match is further along, the preview starts near it so the highlight stays visible.
 - When the match is in a synonym or author, the preview shows that instead.
-- Choosing a suggestion shows that entry. `↑`, `↓`, `Enter` and `Esc` work on desktop.
+- Choosing a suggestion shows that entry, empties the box and closes the phone keyboard. `↑`, `↓`, `Enter` and `Esc` work on desktop.
 - Search covers all entries, even with Priority only on.
+- Suggestions show everything, even with a hide filter on: searching is a deliberate lookup. The entry that opens is still hidden.
 
 ### Filters and reveal
 
 - Hide definition (or interpretation) and Hide word (or phrase) can both be on.
 - A hidden field shows a **Reveal** button; revealing lasts until you leave the entry.
 - While the word or phrase is hidden, it is also masked in every other field.
+- Each view remembers its own filters in this browser.
+- Turning Priority only on moves to a starred entry if the one on screen is not starred.
+- An entry that is not starred, because you unstarred it or picked it from search, stays on screen and reads "Not starred" in place of the position. Moving on goes to the next starred entry.
+
+### Confirming an author
+
+Confirm acts at once, for every user, without asking first. The app cannot mark an author unverified again.
 
 ### Practice
 

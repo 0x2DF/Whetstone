@@ -1,5 +1,12 @@
 mat-sidenav-container {
   min-height: 100dvh;
+  // Clips the closed menu as "hidden" would, without stopping the arrows from sticking.
+  overflow: clip;
+}
+
+// The page scrolls, not this box.
+mat-sidenav-content {
+  overflow: visible;
 }
 
 mat-sidenav {
@@ -83,7 +90,7 @@ nav {
 .column {
   max-width: 40rem;
   margin: 0 auto;
-  padding: 0 1rem 1.5rem;
+  padding: 0 1rem;
 }
 
 header {

@@ -45,12 +45,19 @@ async function settle(): Promise<void> {
   }
 }
 
+/** Answers the requests for the collection that follow signing in. */
+async function collection(): Promise<void> {
+  await answer('/api/words', 200, []);
+  await answer('/api/phrases', 200, []);
+}
+
 /** Starts a navigation, which waits for the guard's question about the session. */
 async function visit(url: string, status = 200, body: object = ME): Promise<void> {
   const navigation = TestBed.inject(Router).navigateByUrl(url);
   await answer('/api/me', status, body);
   await navigation;
   await settle();
+  if (status === 200 && TestBed.inject(Router).url !== '/signin') await collection();
 }
 
 const page = () => harness.fixture.nativeElement as HTMLElement;
@@ -92,6 +99,7 @@ describe('signing in', () => {
 
     await fillIn('reader@example.com', 'a password');
     await answer('/api/auth/login', 200, ME);
+    await collection();
     expect(url()).toBe('/practice');
     expect(find('h1').textContent).toBe('Practice');
   });
@@ -138,6 +146,7 @@ describe('signing in', () => {
 
     await click(button('Retry'));
     await answer('/api/me', 200, ME);
+    await collection();
     expect(page().textContent).not.toContain('Cannot reach the server');
     expect(page().textContent).toContain('Score 42');
   });

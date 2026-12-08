@@ -182,13 +182,14 @@ Done by the API, using `packages/shared`:
 
 - On start the app asks `GET /me` who is signed in. A 401 goes to sign-in, remembering the view; any other failure keeps the view and offers Retry.
 - A 401 on any later request means the session has expired, and goes to sign-in the same way.
-- Whether the desktop menu is collapsed is kept in `localStorage` under `whetstone.menu`.
+- Whether the desktop menu is collapsed is kept in `localStorage` under `whetstone.menu`, and each view's filters under `whetstone.filters.words` and `whetstone.filters.phrases`.
+- The collections belong to the signed-in frame, so signing out or an expired session drops them and the next user starts from a fresh load.
 - Icons are inline SVG and fonts come from the device, so nothing is fetched from the internet.
-- The sign-in screen is loaded only when needed, which keeps the first download within the build's size budget.
+- The sign-in screen and each view are loaded only when needed, which keeps the first download within the build's size budget.
 
 ## Search and ordering
 
-The client loads the whole collection when the app starts, then shuffles, searches and filters in memory. At a few thousand entries or fewer this is a small download and search is instant. Match order and the suggestion list are described in [Design](DESIGN.md#search).
+The client loads the whole collection once someone is signed in, then shuffles, searches and filters in memory. At a few thousand entries or fewer this is a small download and search is instant. Match order and the suggestion list are described in [Design](DESIGN.md#search).
 
 The alternative is server search with `pg_trgm`: it scales to much larger lists but costs a request per keystroke. Revisit if the collection passes about 10,000 entries.
 
