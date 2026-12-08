@@ -1,0 +1,67 @@
+name: whetstone
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: whetstone_admin
+      POSTGRES_PASSWORD: ${ADMIN_DB_PASSWORD:?Set ADMIN_DB_PASSWORD in .env}
+      POSTGRES_DB: whetstone
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/postgresql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Over TCP, so the temporary server used during first-time setup does not count.
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'whetstone_admin', '-d', 'whetstone']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Updates the tables, then exits. Also runs the user command. Only this gets the admin password.
+  migrate:
+    image: whetstone-app
+    build: .
+    restart: 'no'
+    command: ['node', 'apps/api/dist/cli/migrate.js']
+    environment:
+      DB_HOST: db
+      ADMIN_DB_PASSWORD: ${ADMIN_DB_PASSWORD:?Set ADMIN_DB_PASSWORD in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    image: whetstone-app
+    build: .
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      APP_ORIGINS: https://${LAN_ADDRESS:?Set LAN_ADDRESS in .env}:9443,https://localhost:9443
+      COOKIE_SECURE: 'true'
+      TRUST_PROXY: '1'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      LAN_ADDRESS: ${LAN_ADDRESS:?Set LAN_ADDRESS in .env}
+    ports:
+      - '9443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:

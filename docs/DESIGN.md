@@ -1,0 +1,190 @@
+# Whetstone: Design
+
+Screens, interactions and states. Requirements are in the [Overview](Whetstone%20Overview.md) and technical detail in [Architecture](ARCHITECTURE.md).
+
+## Principles
+
+1. Phone first, one entry at a time, usable with one thumb.
+2. The entry is the page; controls stay out of its way.
+3. Never leak the answer: not through clues, autocorrect or layout.
+
+## Theme
+
+Angular Material and CDK supply the behaviour: the phone menu overlay, dialogs and focus handling. A custom theme supplies the look, so the app does not read as stock Material.
+
+| Element | Direction |
+| --- | --- |
+| Colour | Slate grey surfaces with one warm amber accent |
+| Type | Serif for the word or phrase, sans-serif for everything else |
+| Shape | Flatter, tighter corners than the Material default; thin rules instead of heavy shadows |
+| Modes | Light and dark follow the system setting |
+| Icon | A website favicon in the accent colour |
+
+## Routes
+
+| Path | View |
+| --- | --- |
+| `/signin` | Sign in |
+| `/lexicon` | Lexicon: words (default after sign-in) |
+| `/phraseology` | Phraseology: phrases and quotes |
+| `/practice` | Practice |
+
+Every route but `/signin` needs a session. An expired session returns to sign-in, then back to the same view. Add and edit open as dialogs, full screen on phones.
+
+## Layout
+
+Breakpoint: 840px. Below it is the phone layout.
+
+| | Desktop | Phone |
+| --- | --- | --- |
+| Menu | Open by default, collapses to an icon strip | Closed; opens as an overlay, closes after a choice |
+| Content | Centred column, max about 640px | Full width, single column |
+| Remembered | Open or collapsed, in `localStorage` | Always starts closed |
+
+The menu holds Lexicon, Phraseology, Practice, the overall score and Sign out.
+
+"Lexicon" and "Phraseology" are the names shown on screen. Data, API and code use `words` and `phrases`. Single entries are still called words, phrases and quotes ("Add word", "No phrases yet").
+
+### Lexicon, phone
+
+```
++----------------------------------+
+| ☰  Lexicon                   ＋  |
+| [ Search...                    ] |
+| (★ Priority) (Hide def) (Hide w) |
++----------------------------------+
+|  Abhor                    ★  ✎   |
+|  Score 3                         |
+|                                  |
+|  v. To regard with horror.       |
+|                                  |
+|  Examples                        |
+|  • I abhor traffic jams.         |
+|                                  |
+|  Synonyms                        |
+|  detest · loathe                 |
++----------------------------------+
+|      ‹       Shuffle       ›     |
++----------------------------------+
+```
+
+A word with no synonyms shows no Synonyms heading.
+
+### Lexicon, desktop
+
+```
++-------------+------------------------------------------+
+| Lexicon     |  [ Search...                ]      [＋]  |
+| Phraseology |  (★ Priority) (Hide def) (Hide word)     |
+| Practice    |                                          |
+|             |  Abhor                             ★  ✎  |
+| Score 42    |  Score 3                                 |
+| Sign out    |  v. To regard with horror.   ...         |
+| «           |            ‹      Shuffle      ›         |
++-------------+------------------------------------------+
+```
+
+### Phraseology
+
+Same frame, without a score. Order: author, phrase, interpretation. A **Quote** chip marks quotes. An empty author reads "Unknown". An unverified author shows:
+
+```
+William Shakespeare   ⚠ Author unverified  [Confirm] [Edit]
+```
+
+### Practice, phone
+
+```
++----------------------------------+     +----------------------------------+
+| ☰  Practice                      |     |  ✗ Not quite                     |
+|  Score 3                         |     |  You typed: abbhor               |
+|                                  |     |  Answer:    Abhor                |
+|  v. To regard with horror.       |     |                                  |
+|  • I _____ traffic jams.         |     |  Word score 2 · Total 41         |
+|  detest · loathe                 |     |                                  |
+|                                  |     |                                  |
+| [ Type the word...    ] [Check]  |     |            [ Next › ]            |
++----------------------------------+     +----------------------------------+
+```
+
+## Interactions
+
+### Moving between entries
+
+- Phone: swipe left for the next entry, right for the previous one.
+- Desktop: `←` and `→`, or click the arrows. `s` stars. Keys are ignored while typing in a field.
+- The arrows stay visible on phones, for people who cannot swipe and for screen readers.
+- Swipes that start at the screen edge are left to the browser's back gesture.
+- Moving wraps at both ends.
+
+### Search
+
+Search runs on the client and updates as you type, ignoring case and accents.
+
+| View | Matches, in the order listed |
+| --- | --- |
+| Lexicon | word, then definition, then synonyms |
+| Phraseology | phrase, then author, then interpretation |
+
+Within each group, matches at the start of the text come first. An entry appears once, in its highest group.
+
+Each suggestion has two lines: the word or phrase, and a preview. The typed letters are highlighted and the rest is greyed.
+
+```
+[ hor                                   ]
+  Horde
+  A large crowd of peop…
+  Abhor
+  v. To regard with horror.
+```
+
+- The preview is the definition (or interpretation), cut to one line to fit the screen.
+- When the match is further along, the preview starts near it so the highlight stays visible.
+- When the match is in a synonym or author, the preview shows that instead.
+- Choosing a suggestion shows that entry. `↑`, `↓`, `Enter` and `Esc` work on desktop.
+- Search covers all entries, even with Priority only on.
+
+### Filters and reveal
+
+- Hide definition (or interpretation) and Hide word (or phrase) can both be on.
+- A hidden field shows a **Reveal** button; revealing lasts until you leave the entry.
+- While the word or phrase is hidden, it is also masked in every other field.
+
+### Practice
+
+- The input turns off autocorrect, autocapitalise, autocomplete and spellcheck. Otherwise a phone keyboard can suggest the answer.
+- `Enter` checks; on the result, `Enter` goes to the next word.
+- Next appears only after Check. There is no skip and no way back.
+- Checking an empty input counts as wrong and shows the answer.
+- Check is disabled while the request is in flight, so one answer cannot score twice.
+
+### Add and edit
+
+| Entry | Fields |
+| --- | --- |
+| Word | Word, Definition, Examples (one per line), Synonyms (optional; comma or semicolon) |
+| Phrase | Type, Author (optional), Phrase, Interpretation |
+
+- Required fields show an inline message when blank.
+- A duplicate shows "Already in the list" with a link to that entry.
+- Cancelling with unsaved changes asks first.
+
+## States
+
+| Situation | What shows |
+| --- | --- |
+| Loading | Skeleton of the entry |
+| No entries | "No words yet" and an Add button |
+| Priority only, nothing starred | "Nothing starred yet" and a button to turn the filter off |
+| Search finds nothing | "No matches" |
+| Practice with no words | "Add some words to practise" |
+| Server unreachable | Banner with Retry |
+| Star or score save fails | Revert the control and show a short message |
+| Entry no longer exists | "That entry was removed", then reload |
+
+## Accessibility
+
+- Touch targets at least 48px. Text contrast at least WCAG AA, including greyed suggestion text and the amber accent.
+- Icon buttons have labels; Practice results are announced to screen readers and use an icon and words, not colour alone.
+- Visible focus rings; dialogs trap and restore focus.
+- Long interpretations scroll with the page, not inside a box.

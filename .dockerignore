@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/.angular
+.git
+.env
+*.crt
+db/init
+docs
+inputs
+outputs
+scripts
