@@ -1,36 +1,18 @@
-import { createInterface } from 'node:readline';
-import { Writable } from 'node:stream';
 import { adminDatabaseSettings } from '../config.js';
 import { createDb, createPool } from '../db.js';
 import { addUser, changePassword, removeUser } from '../services/user-admin.js';
+import { createPrompt } from './prompt.js';
 
 const usage = 'Usage: npm run user -- add|passwd|remove <email>';
 
-// While muted, what is typed is not shown.
-let muted = false;
-const output = new Writable({
-  write(chunk, _encoding, done) {
-    if (!muted) process.stdout.write(chunk);
-    done();
-  },
-});
-// One reader for the whole run, so no input is lost between questions.
-const input = createInterface({
+// Without an answer in this time the command stops, and its temporary container is removed.
+const prompt = createPrompt({
   input: process.stdin,
-  output,
+  output: process.stdout,
   terminal: process.stdin.isTTY === true,
+  timeoutMs: 2 * 60 * 1000,
 });
-const lines = input[Symbol.asyncIterator]();
-
-async function ask(question: string, hidden = false): Promise<string> {
-  process.stdout.write(question);
-  muted = hidden;
-  const { value, done } = await lines.next();
-  muted = false;
-  if (hidden) process.stdout.write('\n');
-  if (done) throw new Error('No answer given');
-  return value;
-}
+const ask = prompt.ask;
 
 async function askNewPassword(): Promise<string> {
   const password = await ask('New password: ', true);
@@ -67,5 +49,5 @@ try {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;
 } finally {
-  input.close();
+  prompt.close();
 }

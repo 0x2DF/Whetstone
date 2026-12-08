@@ -59,7 +59,7 @@ This also creates or updates the database tables. Run the same command again aft
 
 ### 3. Add users
 
-The app has no sign-up screen. With the app running, add each user from this PC; you are asked for a password of at least 8 characters.
+The app has no sign-up screen. With the app running, add each user from this PC; you are asked for a password of at least 8 characters. The command stops if a question goes unanswered for two minutes.
 
 ```powershell
 npm run user -- add name@example.com
