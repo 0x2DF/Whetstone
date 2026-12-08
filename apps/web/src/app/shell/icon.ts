@@ -9,13 +9,16 @@ const PATHS = {
   signOut: 'M10 5H5v14h5M10 12h10m-4-4 4 4-4 4',
   collapse: 'M12 6l-6 6 6 6M19 6l-6 6 6 6',
   expand: 'M5 6l6 6-6 6M12 6l6 6-6 6',
+  star: 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z',
+  previous: 'M15 5l-7 7 7 7',
+  next: 'M9 5l7 7-7 7',
 } as const;
 
 export type IconName = keyof typeof PATHS;
 
 @Component({
   selector: 'app-icon',
-  host: { 'aria-hidden': 'true' },
+  host: { 'aria-hidden': 'true', '[class.filled]': 'filled()' },
   template: '<svg viewBox="0 0 24 24"><path [attr.d]="path()" /></svg>',
   styles: `
     :host {
@@ -32,9 +35,14 @@ export type IconName = keyof typeof PATHS;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
+    :host.filled svg {
+      fill: currentColor;
+    }
   `,
 })
 export class Icon {
   readonly name = input.required<IconName>();
+  readonly filled = input(false);
   protected readonly path = computed(() => PATHS[this.name()]);
 }

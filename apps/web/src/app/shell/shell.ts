@@ -3,9 +3,11 @@ import {
   afterRenderEffect,
   Component,
   computed,
+  effect,
   inject,
   linkedSignal,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -16,6 +18,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter, map } from 'rxjs';
 import { Auth } from '../auth/auth';
 import { signInUrl } from '../auth/sign-in-redirect';
+import { Phrases, Words } from '../entries/decks';
 import { PAGES } from '../pages';
 import { Icon } from './icon';
 import { rememberCollapsed, wasCollapsed } from './menu-memory';
@@ -26,6 +29,7 @@ export const DESKTOP = '(min-width: 840px)';
 @Component({
   selector: 'app-shell',
   imports: [Icon, MatButtonModule, MatSidenavModule, RouterLink, RouterLinkActive, RouterOutlet],
+  providers: [Words, Phrases],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
@@ -33,6 +37,8 @@ export class Shell {
   protected readonly auth = inject(Auth);
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly words = inject(Words);
+  private readonly phrases = inject(Phrases);
 
   protected readonly pages = PAGES;
 
@@ -72,6 +78,15 @@ export class Shell {
   private readonly container = viewChild.required(MatSidenavContainer);
 
   constructor() {
+    // The whole collection is fetched as soon as someone is known to be signed in.
+    effect(() => {
+      if (!this.auth.me()) return;
+      untracked(() => {
+        this.words.ensureLoaded();
+        this.phrases.ensureLoaded();
+      });
+    });
+
     // Material does not notice by itself that the menu changed width.
     afterRenderEffect(() => {
       this.iconsOnly();

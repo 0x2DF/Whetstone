@@ -72,7 +72,8 @@ Both views show one entry at a time, in an order shuffled when the app starts. E
 
 - **Move:** swipe on a phone; use the arrow keys or click on a desktop.
 - **Search:** a box at the top searches as you type, on the client. In Lexicon, it matches the word, definition and synonyms, and suggestions are listed in that order. In Phraseology, matches on the phrase come first, then author and interpretation. In the suggestion list the typed letters are highlighted and the rest of the text is greyed; the definition preview is shortened to fit the screen. Choosing a suggestion shows that entry. Search covers unstarred entries too.
-- **Filters:** priority only (starred entries), hide definition (or interpretation), and hide word (or phrase). A hidden word or phrase is also masked wherever it appears in the other fields.
+- **Filters:** priority only (starred entries), hide definition (or interpretation), and hide word (or phrase). A hidden word or phrase is also masked wherever it appears in the other fields. Each view remembers its filters per browser.
+- **Position:** each view shows where the entry on screen sits, such as "12 of 571".
 - **Reveal:** when a hide filter is on, the hidden field has a toggle to reveal and hide it again per entry.
 - **Star:** marks or unmarks an entry as a priority for the signed-in user.
 - **Manage:** any signed-in user can add or edit words and phrases. Only the database administrator can delete them, which removes every user's star and score for that entry.

@@ -1,8 +1,13 @@
 import { Routes } from '@angular/router';
 import { requireSignedIn, requireSignedOut } from './auth/auth.guards';
 import { HOME, PAGES } from './pages';
-import { EmptyPage } from './pages/empty-page';
 import { Shell } from './shell/shell';
+
+const VIEWS = {
+  lexicon: () => import('./entries/lexicon').then((m) => m.Lexicon),
+  phraseology: () => import('./entries/phraseology').then((m) => m.Phraseology),
+  practice: () => import('./pages/empty-page').then((m) => m.EmptyPage),
+};
 
 export const routes: Routes = [
   {
@@ -20,7 +25,7 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: HOME },
       ...PAGES.map(({ path, label }) => ({
         path,
-        component: EmptyPage,
+        loadComponent: VIEWS[path],
         title: `${label} · Whetstone`,
       })),
     ],

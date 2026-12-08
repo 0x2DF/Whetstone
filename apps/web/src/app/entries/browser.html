@@ -1,0 +1,89 @@
+@switch (deck().state()) {
+  @case ('failed') {
+    <div class="banner" role="alert">
+      <p>Could not load the {{ noun() }}.</p>
+      <button mat-stroked-button type="button" (click)="deck().load()">Retry</button>
+    </div>
+  }
+  @case ('ready') {
+    @if (deck().entries().length === 0) {
+      <p class="empty">No {{ noun() }} yet</p>
+    } @else {
+      <app-search-box [entries]="searchable()" (chosen)="deck().show($event)" />
+
+      <div class="filters" role="group" aria-label="Filters">
+        <button
+          type="button"
+          [attr.aria-pressed]="deck().filters().priorityOnly"
+          (click)="deck().toggleFilter('priorityOnly')"
+        >
+          <app-icon name="star" />
+          Priority
+        </button>
+        <button
+          type="button"
+          [attr.aria-pressed]="deck().filters().hideMeaning"
+          (click)="deck().toggleFilter('hideMeaning')"
+        >
+          Hide {{ meaning() }}
+        </button>
+        <button
+          type="button"
+          [attr.aria-pressed]="deck().filters().hideHead"
+          (click)="deck().toggleFilter('hideHead')"
+        >
+          Hide {{ head() }}
+        </button>
+      </div>
+
+      <div class="stage" (appSwipe)="deck().move($event)">
+        @if (deck().current(); as entry) {
+          <article>
+            <button
+              mat-icon-button
+              type="button"
+              class="star"
+              aria-label="Star"
+              [attr.aria-pressed]="entry.starred"
+              (click)="deck().toggleStar()"
+            >
+              <app-icon name="star" [filled]="entry.starred" />
+            </button>
+            <ng-content />
+          </article>
+
+          <div class="moves">
+            <button mat-icon-button type="button" aria-label="Previous" (click)="deck().move(-1)">
+              <app-icon name="previous" />
+            </button>
+            <div class="middle">
+              <button mat-button type="button" (click)="deck().shuffle()">Shuffle</button>
+              <p class="position" aria-live="polite">
+                @if (deck().position()) {
+                  {{ deck().position() }} of {{ deck().count() }}
+                } @else {
+                  Not starred
+                }
+              </p>
+            </div>
+            <button mat-icon-button type="button" aria-label="Next" (click)="deck().move(1)">
+              <app-icon name="next" />
+            </button>
+          </div>
+        } @else {
+          <div class="empty">
+            <p>Nothing starred yet</p>
+            <button mat-stroked-button type="button" (click)="deck().toggleFilter('priorityOnly')">
+              Show all {{ noun() }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  }
+  @default {
+    <div class="skeleton" role="status" aria-label="Loading">
+      <span></span><span></span><span></span>
+    </div>
+  }
+}
