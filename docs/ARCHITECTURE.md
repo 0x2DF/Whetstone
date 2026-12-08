@@ -124,7 +124,7 @@ Integration tests must prove that `whetstone_app` cannot write `users` or delete
 
 ## Authentication and security
 
-- **Users** are managed by an admin command (`npm run user -- add|passwd|remove`) that runs in a short-lived container and connects as `whetstone_admin`. It prompts for the password, so it never appears in shell history. `passwd` also deletes that user's sessions, and `remove` asks first. Passwords have at least 8 characters.
+- **Users** are managed by an admin command (`npm run user -- add|passwd|remove`) that runs in a short-lived container and connects as `whetstone_admin`. It prompts for the password, so it never appears in shell history. `passwd` also deletes that user's sessions, and `remove` asks first. Passwords have at least 8 characters. A question left unanswered for two minutes ends the command, so an abandoned container does not keep running.
 - **Sessions:** `express-session` with `connect-pg-simple`. The cookie, `whetstone.sid`, is `HttpOnly`, `Secure` and `SameSite=Lax`, with a 30-day rolling expiry. The session id is regenerated at sign-in.
 - **Every request** after sign-in checks that the user still exists.
 - **CSRF:** reject any non-GET request whose `Origin` header is present and is not one of the app's own addresses (`APP_ORIGINS`), and require a JSON content type on bodies. Browsers always send `Origin` on cross-site writes; clients that are not browsers send none and are not affected.
