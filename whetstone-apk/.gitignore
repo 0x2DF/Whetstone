@@ -1,0 +1,12 @@
+# The copy of the database holds personal stars, scores and an email address
+data/
+
+# Build output and copies
+web-copy/
+dist/
+*.apk
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/public/
