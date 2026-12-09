@@ -4,6 +4,7 @@ import {
   MatAutocompleteModule,
   MatAutocompleteSelectedEvent,
 } from '@angular/material/autocomplete';
+import { Icon } from '../shell/icon';
 import { search, Searchable } from './search';
 
 /** More than anyone scrolls through; typing another letter narrows the list. */
@@ -11,8 +12,9 @@ const MOST = 50;
 
 @Component({
   selector: 'app-search-box',
-  imports: [MatAutocompleteModule, NgTemplateOutlet],
+  imports: [Icon, MatAutocompleteModule, NgTemplateOutlet],
   template: `
+    <app-icon name="search" />
     <input
       #box
       type="search"
@@ -56,14 +58,28 @@ const MOST = 50;
     </ng-template>
   `,
   styles: `
+    :host {
+      display: block;
+      position: relative;
+    }
+
+    app-icon {
+      position: absolute;
+      top: 12px;
+      left: 0.875rem;
+      color: var(--mat-sys-on-surface-variant);
+      pointer-events: none;
+    }
+
     input {
       box-sizing: border-box;
       width: 100%;
       min-height: 48px;
-      padding: 0 0.75rem;
-      border: 1px solid var(--mat-sys-outline);
-      border-radius: var(--mat-sys-corner-extra-small);
-      background: var(--mat-sys-surface-container-lowest);
+      padding: 0 1rem 0 2.875rem;
+      border: 1px solid var(--mat-sys-outline-variant);
+      border-radius: 999px;
+      background: var(--app-card);
+      box-shadow: var(--app-shadow);
       color: var(--mat-sys-on-surface);
       font: inherit;
     }
@@ -110,6 +126,10 @@ export class SearchBox {
   protected readonly more = computed(() => this.found().length > MOST);
 
   private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box');
+
+  focus(): void {
+    this.box().nativeElement.focus();
+  }
 
   protected choose(event: MatAutocompleteSelectedEvent): void {
     this.chosen.emit(event.option.value);

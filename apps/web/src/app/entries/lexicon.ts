@@ -29,7 +29,10 @@ import type { Searchable } from './search';
             {{ shown().head ? 'Hide word' : 'Reveal word' }}
           </button>
         }
-        <p class="muted">Score {{ word.score }}</p>
+        <p class="muted score">
+          Score {{ word.score }}
+          <span class="meter" aria-hidden="true"><span [style.width.%]="word.score"></span></span>
+        </p>
 
         @if (!words.filters().hideMeaning || shown().meaning) {
           <p class="meaning">{{ word.definition }}</p>

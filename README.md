@@ -8,7 +8,7 @@ Further reading: [Plan](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) ·
 
 - **Lexicon:** one word at a time with its definition, examples and synonyms.
 - **Phraseology:** phrases and quotes with author and interpretation; unconfirmed authors are marked.
-- **Navigate:** swipe on a phone; arrow keys or click on a desktop.
+- **Navigate:** swipe on a phone; arrow keys or click on a desktop, with `/` to search.
 - **Search:** suggestions appear as you type, with matching letters highlighted.
 - **Filters:** show starred entries only, or hide the word or its meaning and reveal it when ready. Each view remembers them.
 - **Practice:** type the hidden word. Lower-scored words come up more often.
@@ -79,6 +79,8 @@ New-NetFirewallRule -DisplayName "Whetstone" -Direction Inbound -Action Allow -P
 ```
 
 Then install the certificate on each device (below) and open `https://` followed by `LAN_ADDRESS` and `:9443`, for example `https://192.168.1.20:9443`. On this PC, <https://localhost:9443> works too. Sign in as one of the users you added.
+
+If an Android phone cannot connect while this PC can, allow the browser the Nearby devices permission: Settings, Apps, the browser, Permissions. Android 17 blocks the local network without it.
 
 ### Trusting the certificate
 

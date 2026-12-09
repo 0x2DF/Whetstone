@@ -1,9 +1,23 @@
 @use '@angular/material' as mat;
 
-// Slate grey surfaces with one warm amber accent. Each pair is light mode, then dark.
+// Ink and stone surfaces, raised cards and one warm amber accent. Each pair is light mode,
+// then dark.
 :root {
   color-scheme: light dark;
-  --app-font-entry: Georgia, 'Iowan Old Style', 'Noto Serif', serif;
+  --app-font-entry: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif', serif;
+  --app-card: light-dark(#ffffff, #1a212b);
+  --app-shadow:
+    0 1px 2px light-dark(rgb(30 40 55 / 8%), rgb(0 0 0 / 40%)),
+    0 12px 32px -12px light-dark(rgb(30 40 55 / 18%), rgb(0 0 0 / 55%));
+  --app-glow: light-dark(rgb(214 140 30 / 14%), rgb(242 179 82 / 11%));
+  // The honed edge: a line of amber that catches the light.
+  --app-edge: linear-gradient(
+    90deg,
+    light-dark(#8a4f00, #c9822a),
+    light-dark(#e0a040, #ffd58a),
+    transparent
+  );
+  --app-success: light-dark(#1d6b40, #7bd3a0);
 
   @include mat.theme(
     (
@@ -21,39 +35,39 @@
 
   @include mat.theme-overrides(
     (
-      primary: light-dark(#8f5400, #f0b04a),
+      primary: light-dark(#8a4f00, #f2b352),
       on-primary: light-dark(#ffffff, #2b1a00),
-      primary-container: light-dark(#f7e3bd, #4a3510),
+      primary-container: light-dark(#fbe6c0, #43310f),
       on-primary-container: light-dark(#2b1a00, #ffe3b0),
-      background: light-dark(#f4f6f8, #161b21),
-      on-background: light-dark(#1c242c, #e3e8ee),
-      surface: light-dark(#f4f6f8, #161b21),
-      surface-container-lowest: light-dark(#ffffff, #10141a),
-      surface-container-low: light-dark(#eaeef2, #1c232b),
-      surface-container: light-dark(#e6eaee, #1f262f),
-      surface-container-high: light-dark(#dce2e8, #29323c),
-      surface-container-highest: light-dark(#d3dae1, #333d48),
-      on-surface: light-dark(#1c242c, #e3e8ee),
-      on-surface-variant: light-dark(#475360, #aeb9c4),
-      outline: light-dark(#6b7783, #84909c),
-      outline-variant: light-dark(#c6ced6, #38424d),
-      corner-extra-small: 3px,
-      corner-small: 4px,
-      corner-medium: 6px,
-      corner-large: 8px,
+      background: light-dark(#eef0f4, #10141a),
+      on-background: light-dark(#19212b, #e6ebf2),
+      surface: light-dark(#eef0f4, #10141a),
+      surface-container-lowest: light-dark(#ffffff, #0c0f14),
+      surface-container-low: light-dark(#f8f9fb, #151b23),
+      surface-container: light-dark(#f2f4f7, #1d242f),
+      surface-container-high: light-dark(#e3e7ed, #262f3b),
+      surface-container-highest: light-dark(#d8dee6, #313b49),
+      on-surface: light-dark(#19212b, #e6ebf2),
+      on-surface-variant: light-dark(#4b5663, #a9b5c3),
+      outline: light-dark(#6a7685, #8793a2),
+      outline-variant: light-dark(#d3d9e1, #2d3744),
+      corner-extra-small: 8px,
+      corner-small: 10px,
+      corner-medium: 14px,
+      corner-large: 18px,
     )
   );
 
-  // Tighter corners than the Material default.
   @include mat.button-overrides(
     (
-      filled-container-shape: 4px,
-      outlined-container-shape: 4px,
+      filled-container-shape: 999px,
+      outlined-container-shape: 999px,
+      text-container-shape: 999px,
     )
   );
   @include mat.dialog-overrides(
     (
-      container-shape: 8px,
+      container-shape: 18px,
     )
   );
   @include mat.sidenav-overrides(
@@ -66,7 +80,10 @@
 
 body {
   margin: 0;
-  background: var(--mat-sys-surface);
+  min-height: 100dvh;
+  background:
+    radial-gradient(60rem 28rem at 70% -8rem, var(--app-glow), transparent 70%) fixed,
+    var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-large);
 }
@@ -75,6 +92,42 @@ body {
 :focus-visible:not(.mat-mdc-input-element) {
   outline: 2px solid var(--mat-sys-primary);
   outline-offset: 2px;
+}
+
+// A raised sheet with the amber edge along its top.
+.app-card {
+  position: relative;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--mat-sys-corner-large);
+  background: var(--app-card);
+  box-shadow: var(--app-shadow);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    inset-inline: var(--mat-sys-corner-large);
+    height: 2px;
+    background: var(--app-edge);
+  }
+}
+
+@keyframes app-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  // Only the app's own motion. Material handles its own, and some of it waits for a
+  // transition to end.
+  .app-card,
+  .skeleton span,
+  .meter span {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 // The add and edit dialog. Below the desktop breakpoint it fills the screen.

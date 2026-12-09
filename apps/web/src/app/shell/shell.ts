@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
-import { MatSidenavContainer, MatSidenavModule } from '@angular/material/sidenav';
+import { MatSidenav, MatSidenavContainer, MatSidenavModule } from '@angular/material/sidenav';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -103,6 +103,13 @@ export class Shell {
       this.iconsOnly();
       this.container().updateContentMargins();
     });
+  }
+
+  protected openMenu(menu: MatSidenav, click: MouseEvent): void {
+    // The menu hands focus back to its button the way it was opened. Without being told, it
+    // highlights the button even after a tap. A click from the keyboard has no click count.
+    void menu.open(click.detail === 0 ? 'keyboard' : 'mouse');
+    this.overlayOpen.set(true);
   }
 
   protected toggleCollapsed(): void {

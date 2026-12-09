@@ -8,6 +8,7 @@
   @case ('ready') {
     @if (deck().entries().length === 0) {
       <div class="empty">
+        <app-icon name="book" />
         <p>No {{ noun() }} yet</p>
         <button mat-stroked-button type="button" (click)="add.emit()">Add {{ head() }}</button>
       </div>
@@ -39,9 +40,9 @@
         </button>
       </div>
 
-      <div class="stage" (appSwipe)="deck().move($event)">
+      <div class="stage" (appSwipe)="move($event)">
         @if (deck().current(); as entry) {
-          <article>
+          <article #card class="app-card">
             <div class="actions">
               <button
                 mat-icon-button
@@ -61,11 +62,14 @@
           </article>
 
           <div class="moves">
-            <button mat-icon-button type="button" aria-label="Previous" (click)="deck().move(-1)">
+            <button mat-icon-button type="button" aria-label="Previous" (click)="move(-1)">
               <app-icon name="previous" />
             </button>
             <div class="middle">
-              <button mat-button type="button" (click)="deck().shuffle()">Shuffle</button>
+              <button mat-button type="button" (click)="deck().shuffle()">
+                <app-icon name="shuffle" />
+                Shuffle
+              </button>
               <p class="position" aria-live="polite">
                 @if (deck().position()) {
                   {{ deck().position() }} of {{ deck().count() }}
@@ -74,12 +78,16 @@
                 }
               </p>
             </div>
-            <button mat-icon-button type="button" aria-label="Next" (click)="deck().move(1)">
+            <button mat-icon-button type="button" aria-label="Next" (click)="move(1)">
               <app-icon name="next" />
             </button>
           </div>
+          <p class="keys" aria-hidden="true">
+            <kbd>←</kbd> <kbd>→</kbd> move <kbd>S</kbd> star <kbd>/</kbd> search
+          </p>
         } @else {
           <div class="empty">
+            <app-icon name="star" />
             <p>Nothing starred yet</p>
             <button mat-stroked-button type="button" (click)="deck().toggleFilter('priorityOnly')">
               Show all {{ noun() }}

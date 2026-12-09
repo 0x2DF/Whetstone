@@ -1,4 +1,14 @@
-import { Component, effect, inject, input, output, untracked } from '@angular/core';
+import {
+  afterRenderEffect,
+  Component,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  output,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { Icon } from '../shell/icon';
@@ -30,6 +40,10 @@ export class Browser {
   readonly edit = output();
 
   private readonly dialog = inject(MatDialog);
+  private readonly searchBox = viewChild(SearchBox);
+  private readonly card = viewChild<ElementRef<HTMLElement>>('card');
+  /** Which way the last move went, so that the next entry slides in from that side. */
+  private step = 0;
 
   constructor() {
     // A new entry is read from the top.
@@ -41,6 +55,33 @@ export class Browser {
         before = id;
       });
     });
+
+    let shown: number | undefined;
+    afterRenderEffect(() => {
+      const id = this.deck().current()?.id;
+      const card = this.card()?.nativeElement;
+      if (id !== undefined && shown !== undefined && id !== shown) this.slideIn(card);
+      shown = id;
+    });
+  }
+
+  protected move(step: 1 | -1): void {
+    this.step = step;
+    this.deck().move(step);
+  }
+
+  private slideIn(card: HTMLElement | undefined): void {
+    const from = this.step;
+    this.step = 0;
+    // Not every browser can animate, and some people ask for no motion.
+    if (!card?.animate || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    card.animate(
+      [
+        { opacity: 0, transform: `translateX(${from * 2}rem)` },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 220, easing: 'ease-out' },
+    );
   }
 
   protected key(event: KeyboardEvent): void {
@@ -52,8 +93,9 @@ export class Browser {
     if (target.closest('input, textarea, select, [contenteditable], .mat-drawer-over')) return;
     if (target.closest('.cdk-overlay-container')) return;
 
-    if (event.key === 'ArrowRight') this.deck().move(1);
-    else if (event.key === 'ArrowLeft') this.deck().move(-1);
+    if (event.key === 'ArrowRight') this.move(1);
+    else if (event.key === 'ArrowLeft') this.move(-1);
+    else if (event.key === '/') this.searchBox()?.focus();
     else if (event.key.toLowerCase() === 's' && !event.repeat) void this.deck().toggleStar();
     else return;
     event.preventDefault();

@@ -139,6 +139,12 @@ describe('moving between words', () => {
     expect(heading()).toBe('Abhor');
   });
 
+  it('goes to the search box on /', async () => {
+    await open('/lexicon');
+    await press('/');
+    expect(document.activeElement).toBe(page().querySelector('input'));
+  });
+
   it('follows a swipe, leaving the edges and scrolling alone', async () => {
     await open('/lexicon');
     await swipe(500, 300);

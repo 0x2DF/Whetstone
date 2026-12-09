@@ -85,8 +85,9 @@ import type { Searchable } from './search';
 
     .chip {
       padding: 0 0.5rem;
-      border: 1px solid var(--mat-sys-outline);
-      border-radius: var(--mat-sys-corner-extra-small);
+      border-radius: 999px;
+      background: var(--mat-sys-primary-container);
+      color: var(--mat-sys-on-primary-container);
       font: var(--mat-sys-label-medium);
       line-height: 1.5rem;
     }
@@ -95,16 +96,20 @@ import type { Searchable } from './search';
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0 0.75rem;
       margin-bottom: 1rem;
       color: var(--mat-sys-primary);
+    }
+
+    // The notice takes a line of its own, so that the two buttons stay together.
+    .unverified > span {
+      flex-basis: 100%;
     }
 
     // A phrase can run to several lines, so it is set smaller than a word.
     h2 {
       padding-right: 0;
-      font: var(--mat-sys-headline-small);
-      font-family: var(--app-font-entry);
+      font: 400 clamp(1.625rem, 6vw, 2.125rem) / 1.35 var(--app-font-entry);
     }
   `,
 })

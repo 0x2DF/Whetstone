@@ -14,9 +14,10 @@ Angular Material and CDK supply the behaviour: the phone menu overlay, dialogs a
 
 | Element | Direction |
 | --- | --- |
-| Colour | Slate grey surfaces with one warm amber accent |
-| Type | Serif for the word or phrase and the name on the sign-in screen, sans-serif for everything else; only fonts already on the device |
-| Shape | Flatter, tighter corners than the Material default; thin rules instead of heavy shadows |
+| Colour | Ink and stone grey with one warm amber accent. Green and red mark only a Practice result |
+| Type | Serif for the word or phrase, examples, headings, scores and the app's name, sans-serif for everything else; only fonts already on the device |
+| Shape | The entry sits on a raised card with an amber line along its top, the "honed edge". Buttons, search and filters are rounded pills |
+| Motion | Short and quiet: a new entry slides in from the side you moved towards, and a Practice word or result rises into place. None when the device asks for reduced motion |
 | Modes | Light and dark follow the system setting |
 | Icon | A website favicon, for now an armillary sphere drawn like an old engraving: black ink on parchment |
 
@@ -43,7 +44,9 @@ Breakpoint: 840px. Below it is the phone layout.
 | Content | Centred column, max about 640px | Full width, single column |
 | Remembered | Open or collapsed, in `localStorage` | Always starts closed |
 
-The menu holds Lexicon, Phraseology, Practice, the overall score and Sign out. On a desktop it ends with a button that collapses or expands it. The icon strip shows the score in short form (12K), and names each icon on hover.
+The menu starts with the icon and name of the app, then holds Lexicon, Phraseology, Practice, the overall score and Sign out. On a desktop it ends with a button that collapses or expands it. The icon strip shows the score in short form (12K), and names each icon on hover.
+
+The phone menu opens with focus on the current view, and gives focus back to its button when it closes. A tap leaves no highlight behind on the button or the menu items: hover styles apply only where the device can hover, and focus is shown to keyboard users.
 
 Each view has its name as a heading. On a phone the menu button sits beside it. In Lexicon and Phraseology an add button (＋) ends the heading row, and the entry on screen has an edit button (✎) beside its star.
 
@@ -73,7 +76,7 @@ Each view has its name as a heading. On a phone the menu button sits beside it. 
 +----------------------------------+
 ```
 
-A word with no synonyms shows no Synonyms heading. The arrows and Shuffle stay at the bottom of the screen while a long entry scrolls.
+A word's score also shows as a bar out of 100. A word with no synonyms shows no Synonyms heading. The arrows and Shuffle stay at the bottom of the screen while a long entry scrolls.
 
 ### Lexicon, desktop
 
@@ -119,13 +122,14 @@ William Shakespeare   ⚠ Author unverified  [Confirm] [Edit]
 
 - Above the form is a banner of Raphael's *The School of Athens*, dimmed a little in dark mode and left out when the screen is very short, such as a phone on its side. It appears on this screen only, so that its colours never compete with an entry.
 - Sign-in asks for email and password, and says when they are wrong, when there have been too many attempts or when the server cannot be reached.
+- An eye button in the password box shows or hides what you typed.
 - Someone already signed in skips the sign-in screen.
 - If signing out fails, you stay signed in and a short message says so.
 
 ### Moving between entries
 
 - Phone: swipe left for the next entry, right for the previous one.
-- Desktop: `←` and `→`, or click the arrows. `s` stars. Keys are ignored while typing in a field.
+- Desktop: `←` and `→`, or click the arrows. `s` stars and `/` goes to the search box. Keys are ignored while typing in a field. A line under the arrows names the keys.
 - The arrows stay visible on phones, for people who cannot swipe and for screen readers.
 - Swipes that start at the screen edge are left to the browser's back gesture.
 - Moving wraps at both ends. Under Shuffle, the position ("12 of 571") counts the entries that pass the filters.
