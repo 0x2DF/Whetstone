@@ -1,0 +1,8 @@
+{
+  "appId": "com.whetstone.app",
+  "appName": "Whetstone",
+  "webDir": "dist/browser",
+  "android": {
+    "allowMixedContent": false
+  }
+}

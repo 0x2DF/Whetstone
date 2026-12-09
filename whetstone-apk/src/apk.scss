@@ -1,0 +1,4 @@
+// There is one user on the phone and nobody to sign in as.
+button.item:has(> app-icon[name='signOut']) {
+  display: none !important;
+}

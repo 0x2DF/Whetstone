@@ -1,0 +1,19 @@
+{
+  "name": "whetstone-apk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export-data": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-data.ps1",
+    "build:web": "npm run build -w @whetstone/shared --prefix .. && node scripts/copy-web.mjs && node ../node_modules/@angular/cli/bin/ng.js build",
+    "sync": "cap sync android",
+    "build:apk": "npm run build:web && cap sync android && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}

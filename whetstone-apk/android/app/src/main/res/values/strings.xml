@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Whetstone</string>
+    <string name="title_activity_main">Whetstone</string>
+    <string name="package_name">com.whetstone.app</string>
+    <string name="custom_url_scheme">com.whetstone.app</string>
+</resources>
