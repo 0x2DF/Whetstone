@@ -24,14 +24,16 @@
 main {
   box-sizing: border-box;
   max-width: 22rem;
-  margin: 0 auto;
+  // The card overlaps the foot of the picture.
+  margin: -2rem auto 1.5rem;
   padding: 1.5rem;
   text-align: center;
 }
 
 h1 {
   margin: 0.5rem 0 1.5rem;
-  font: 400 2rem/1.2 var(--app-font-entry);
+  letter-spacing: 0.02em;
+  font: 600 2rem/1.2 var(--app-font-entry);
 }
 
 form {
@@ -46,6 +48,22 @@ form {
   color: var(--mat-sys-error);
 }
 
-button {
+img[width='56'] {
+  border-radius: var(--mat-sys-corner-small);
+}
+
+button[type='submit'] {
   height: 48px;
+}
+
+@media (max-width: 24rem) {
+  main {
+    margin-inline: 1rem;
+  }
+}
+
+@media (max-height: 30rem) {
+  main {
+    margin-top: 1rem;
+  }
 }

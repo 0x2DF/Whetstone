@@ -1,7 +1,7 @@
 <!-- Raphael, The School of Athens. Decoration only, so it has no description. -->
 <img class="banner" src="school-of-athens.jpg" alt="" width="1280" height="800" />
 
-<main>
+<main class="app-card">
   <img src="favicon.svg" alt="" width="56" height="56" />
   <h1>Whetstone</h1>
 
@@ -27,12 +27,25 @@
       <input
         matInput
         formControlName="password"
-        type="password"
+        [type]="showPassword() ? 'text' : 'password'"
         name="password"
         autocomplete="current-password"
+        autocapitalize="none"
+        spellcheck="false"
         maxlength="200"
         required
       />
+      <button
+        mat-icon-button
+        matSuffix
+        class="peek"
+        type="button"
+        aria-label="Show password"
+        [attr.aria-pressed]="showPassword()"
+        (click)="showPassword.set(!showPassword())"
+      >
+        <app-icon [name]="showPassword() ? 'eyeOff' : 'eye'" />
+      </button>
       <mat-error>Enter your password</mat-error>
     </mat-form-field>
 

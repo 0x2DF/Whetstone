@@ -8,12 +8,20 @@
     </div>
   }
   @case ('empty') {
-    <p class="empty">Add some words to practise</p>
+    <div class="empty">
+      <app-icon name="pencil" />
+      <p>Add some words to practise</p>
+    </div>
   }
   @case ('asking') {
-    <article>
-      <p class="muted">Score {{ turn.clue.score }}</p>
-      <p>{{ turn.clue.definition }}</p>
+    <article class="app-card">
+      <p class="muted score">
+        Score {{ turn.clue.score }}
+        <span class="meter" aria-hidden="true"
+          ><span [style.width.%]="turn.clue.score"></span
+        ></span>
+      </p>
+      <p class="meaning">{{ turn.clue.definition }}</p>
 
       <h3>Examples</h3>
       <ul>
@@ -63,7 +71,7 @@
 <!-- Always in the page, so that screen readers announce what appears in it. -->
 <div role="status">
   @if (turn.status === 'answered') {
-    <div class="result">
+    <div class="result app-card">
       <p class="verdict" [class.wrong]="!turn.result.correct">
         <app-icon [name]="turn.result.correct ? 'correct' : 'wrong'" />
         {{ turn.result.correct ? 'Correct' : 'Not quite' }}

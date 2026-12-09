@@ -7,10 +7,11 @@ import { MatInputModule } from '@angular/material/input';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Auth } from '../auth/auth';
 import { HOME } from '../pages';
+import { Icon } from '../shell/icon';
 
 @Component({
   selector: 'app-signin',
-  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [Icon, ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
   templateUrl: './signin.html',
   styleUrl: './signin.scss',
 })
@@ -25,6 +26,7 @@ export class SignIn {
   });
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+  protected readonly showPassword = signal(false);
 
   protected async submit(): Promise<void> {
     this.form.markAllAsTouched();

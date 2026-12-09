@@ -211,6 +211,33 @@ describe('the menu', () => {
     expect(url()).toBe('/practice');
   });
 
+  it('marks the current page to take focus when the menu opens', async () => {
+    await start(false);
+    await visit('/phraseology');
+
+    const initial = [...page().querySelectorAll('[cdkfocusinitial]')];
+    expect(initial.map((link) => link.getAttribute('href'))).toEqual(['/phraseology']);
+  });
+
+  it.each([
+    ['a tap', 1, 'cdk-mouse-focused'],
+    ['the keyboard', 0, 'cdk-keyboard-focused'],
+  ])('hands focus back to its button after %s', async (_, detail, focused) => {
+    await start(false);
+    await visit('/');
+
+    const opener = button('Open menu');
+    opener.focus();
+    opener.dispatchEvent(new MouseEvent('click', { bubbles: true, detail }));
+    await settle();
+    find('a[href="/practice"]').focus();
+    await click(find('a[href="/practice"]'));
+    await practice();
+
+    expect(document.activeElement).toBe(opener);
+    expect(opener.classList).toContain(focused);
+  });
+
   it('closes the phone overlay when the screen changes size', async () => {
     await start(false);
     await visit('/');

@@ -92,7 +92,9 @@ The edit form starts from the list loaded when the app opened, and saving replac
 
 ### Look of the theme
 
-The theme is built on Angular Material so that it does not look generic: slate grey with a warm amber accent, like a blade on a stone, and a serif typeface for the word itself. The plan assumes you are happy with this once you have seen it on your phone. Colours are set in one file, so changing them is easy.
+The theme is built on Angular Material so that it does not look generic: ink and stone grey with a warm amber accent, like a blade on a stone, raised cards and a serif typeface for the word itself. The plan assumes you are happy with this once you have seen it on your phone. Colours are set in one file, so changing them is easy.
+
+- *Alternative:* ship a chosen serif typeface with the app. It would look the same on every device, instead of Palatino on Windows and Noto Serif on Android, at the cost of a larger first download.
 
 ## Not in version 1
 
