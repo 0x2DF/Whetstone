@@ -21,6 +21,7 @@ scripts/export-data.ps1 copies the database into data/seed.json
 scripts/export.sql      the read-only query it runs
 scripts/copy-web.mjs    copies the web app's page and pictures before each build
 scripts/serve.mjs       serves the built app on http://localhost:4300 to try in a browser
+scripts/make-icons.py   makes the launcher icons and splash picture from the site's favicon
 android/                the Android project made by Capacitor
 ```
 
