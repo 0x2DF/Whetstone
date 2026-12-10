@@ -267,6 +267,51 @@ describe('hiding and revealing', () => {
   });
 });
 
+describe('pronunciation', () => {
+  const speak = vi.fn();
+
+  beforeEach(() => {
+    speak.mockReset();
+    vi.stubGlobal('speechSynthesis', { cancel: () => {}, speak });
+    vi.stubGlobal(
+      'SpeechSynthesisUtterance',
+      class {
+        constructor(readonly text: string) {}
+      },
+    );
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('reads the word on screen', async () => {
+    await open('/lexicon');
+    await click('Next');
+    await click('Pronounce');
+    expect(speak).toHaveBeenCalledTimes(1);
+    expect(speak.mock.calls[0]![0].text).toBe('Brisk');
+  });
+
+  it('is not offered while the word is hidden', async () => {
+    await open('/lexicon');
+    await click('Hide word');
+    expect(button('Pronounce')).toBeUndefined();
+    await click('Reveal word');
+    expect(button('Pronounce')).toBeDefined();
+  });
+
+  it('says when the word cannot be played', async () => {
+    speak.mockImplementation((utterance) => utterance.onerror({ error: 'synthesis-failed' }));
+    await open('/lexicon');
+    await click('Pronounce');
+    expect(document.body.textContent).toContain('Could not play the word');
+  });
+
+  it('has no button where the browser cannot speak', async () => {
+    vi.unstubAllGlobals();
+    await open('/lexicon');
+    expect(button('Pronounce')).toBeUndefined();
+  });
+});
+
 describe('stars', () => {
   it('stars with the button and the s key', async () => {
     await open('/lexicon');

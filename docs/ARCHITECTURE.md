@@ -139,6 +139,10 @@ Integration tests must prove that `whetstone_app` cannot write `users` or delete
 
 Only Caddy's ports are published; the app and Postgres are not reachable from other devices. No port is forwarded on the router, so nothing is reachable from the internet.
 
+## Pronunciation
+
+The browser's speech synthesis reads the word. The app stores and serves no audio. The voice comes from the device or browser, so it differs between them, and some browser voices send the text to the browser maker's service. The Android app uses the phone's text-to-speech engine instead.
+
 ## API
 
 JSON under `/api`. All routes except sign-in, sign-out and health need a session. Request schemas and response types are in `packages/shared`. Entries come back with `examples` and `synonyms` as lists.

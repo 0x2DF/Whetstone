@@ -60,7 +60,7 @@ Each view has its name as a heading. On a phone the menu button sits beside it. 
 | [ Search...                    ] |
 | ★ Priority  Hide def  Hide word  |
 +----------------------------------+
-|  Abhor                    ★  ✎   |
+|  Abhor ♪                  ★  ✎   |
 |  Score 3                         |
 |                                  |
 |  v. To regard with horror.       |
@@ -85,7 +85,7 @@ A word's score also shows as a bar out of 100. A word with no synonyms shows no 
 | Lexicon     |  Lexicon                             ＋  |
 | Phraseology |  [ Search...                          ]  |
 | Practice    |  (★ Priority) (Hide def) (Hide word)     |
-|             |  Abhor                             ★  ✎  |
+|             |  Abhor ♪                           ★  ✎  |
 | Score 42    |  Score 3                                 |
 | Sign out    |  v. To regard with horror.   ...         |
 | «           |            ‹      Shuffle      ›         |
@@ -135,6 +135,12 @@ William Shakespeare   ⚠ Author unverified  [Confirm] [Edit]
 - Moving wraps at both ends. Under Shuffle, the position ("12 of 571") counts the entries that pass the filters.
 - Switching between views keeps your place. A reload shuffles again.
 - Swipes are also ignored while the page is zoomed in.
+
+### Pronunciation
+
+- In Lexicon, a speaker button beside the word reads it aloud in American English. Pressing it again starts over.
+- It is shown only with the word: hiding the word hides the button. Practice and Phraseology do not have it.
+- A browser that cannot speak shows no button.
 
 ### Search
 
@@ -219,6 +225,7 @@ Confirm acts at once, for every user, without asking first. The app cannot mark 
 | Practice with no words | "Add some words to practise" |
 | Server unreachable | Banner with Retry |
 | Star or score save fails | Revert the control and show a short message |
+| Word cannot be played | "Could not play the word" |
 | Entry no longer exists | "That entry was removed", then reload |
 
 ## Accessibility
