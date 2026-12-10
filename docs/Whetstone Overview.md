@@ -75,6 +75,7 @@ Both views show one entry at a time, in an order shuffled when the app starts. E
 - **Filters:** priority only (starred entries), hide definition (or interpretation), and hide word (or phrase). A hidden word or phrase is also masked wherever it appears in the other fields. Each view remembers its filters per browser.
 - **Position:** each view shows where the entry on screen sits, such as "12 of 571".
 - **Reveal:** when a hide filter is on, the hidden field has a toggle to reveal and hide it again per entry.
+- **Pronounce:** in Lexicon, a button beside the word reads it aloud. It is not offered while the word is hidden, and not in Practice.
 - **Star:** marks or unmarks an entry as a priority for the signed-in user.
 - **Manage:** any signed-in user can add or edit words and phrases. Only the database administrator can delete them, which removes every user's star and score for that entry.
 

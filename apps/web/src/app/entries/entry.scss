@@ -8,6 +8,23 @@ h2 {
   letter-spacing: -0.01em;
 }
 
+// The word with its pronunciation button, clear of the star and the pencil.
+.headword {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-right: 5.5rem;
+
+  h2 {
+    min-width: 0;
+    padding-right: 0;
+  }
+
+  button {
+    flex: none;
+  }
+}
+
 h3 {
   margin: 1.75rem 0 0.5rem;
   color: var(--mat-sys-primary);

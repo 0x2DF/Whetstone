@@ -6,7 +6,7 @@ Further reading: [Plan](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) ·
 
 ## Features
 
-- **Lexicon:** one word at a time with its definition, examples and synonyms.
+- **Lexicon:** one word at a time with its definition, examples and synonyms, and a button that reads the word aloud.
 - **Phraseology:** phrases and quotes with author and interpretation; unconfirmed authors are marked.
 - **Navigate:** swipe on a phone; arrow keys or click on a desktop, with `/` to search.
 - **Search:** suggestions appear as you type, with matching letters highlighted.
@@ -15,6 +15,7 @@ Further reading: [Plan](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) ·
 - **Scores:** a score for each word and an overall score for each user.
 - **Manage:** add and edit words and phrases. Only the administrator deletes them.
 - **Appearance:** light or dark, following the device.
+- **Android app:** an offline copy that runs entirely on the phone.
 
 ## Stack
 
@@ -23,6 +24,7 @@ Further reading: [Plan](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) ·
 | Front end | Angular, Angular Material |
 | API | Express on Node 26, TypeScript |
 | Database | PostgreSQL |
+| Android app | The web app packaged with Capacitor |
 | Hosting | Docker Compose on a home PC, with Caddy for HTTPS on the home Wi-Fi |
 
 ## Setup
@@ -135,6 +137,73 @@ npm test
 ```
 
 GitHub runs the tests, the build and a formatting check on every pull request and every push to `main`.
+
+## Android app (SDK build)
+
+An APK that runs Whetstone on the phone with no server, network or sign-in, holding a copy of the words, phrases and one user's stars and scores. [How it works](whetstone-apk/README.md).
+
+### Needs
+
+- `npm install`, run in the repository root.
+- Microsoft OpenJDK 21: `winget install Microsoft.OpenJDK.21`
+- The Android SDK with platform 37 and build tools, in `%USERPROFILE%\Android\Sdk`. Android Studio installs these, or the command-line tools with `sdkmanager`.
+- The app running in Docker, to export the data.
+
+The build also has to find both. The JDK installer sets `JAVA_HOME`; check it in a new PowerShell window:
+
+```powershell
+$env:JAVA_HOME
+```
+
+Tell the build where the Android SDK is, once, from the repository root. Without this it stops with `SDK location not found`:
+
+```powershell
+Set-Content whetstone-apk\android\local.properties "sdk.dir=$($env:USERPROFILE -replace '\\','/')/Android/Sdk" -Encoding ascii
+```
+
+### Build
+
+```powershell
+cd whetstone-apk
+```
+
+```powershell
+npm install
+```
+
+Copy the data. With one user it is chosen for you; otherwise add `-- -Email name@example.com`:
+
+```powershell
+npm run export-data
+```
+
+Build the app and the APK:
+
+```powershell
+npm run build:apk
+```
+
+The APK is `whetstone-apk\android\app\build\outputs\apk\debug\app-debug.apk`. Rebuild it after changing the web app.
+
+### Run
+
+To try the build in a browser on this PC, then open <http://localhost:4300>:
+
+```powershell
+node scripts/serve.mjs
+```
+
+To install on a phone, copy the APK to it and open it. Android asks once to allow installs from the app that opened it, such as Files. With USB debugging on, this installs it from the PC instead:
+
+```powershell
+& "$env:USERPROFILE\Android\Sdk\platform-tools\adb.exe" install -r android\app\build\outputs\apk\debug\app-debug.apk
+```
+
+Installing a newer APK over the old one keeps the phone's data. To start again from a fresh copy of the database, export it, rebuild, then clear the app's storage in Android's settings for Whetstone before opening it.
+
+The pronunciation button uses the phone's text-to-speech engine. If it cannot play, check that an English voice is installed under Android's text-to-speech settings.
+
+The APK is signed with a debug key made on this PC. It installs on your own devices, but is not suitable for the Play Store, and an APK built on another PC cannot update it without uninstalling first.
 
 ## Optional setup: starting data
 
