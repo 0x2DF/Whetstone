@@ -41,7 +41,7 @@ apps/api/            Express app
 packages/shared/     Zod schemas, types, text normalising, masking
 db/init/             creates the app's database account on first start
 db/migrations/       SQL migrations, applied by the migrate service
-docs/
+docs/                documents, and the README's banner and screenshots
 assets/              original pictures and spare icons; the app serves its own copies
 .github/workflows/   checks run by GitHub
 compose.yaml         the services

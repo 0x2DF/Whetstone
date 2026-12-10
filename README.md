@@ -1,31 +1,69 @@
-# Whetstone
+<p align="center">
+  <img src="docs/banner.webp" alt="Whetstone: words, phrases and quotes, kept sharp by practice" width="100%">
+</p>
 
-Whetstone is a mobile-friendly web app for sharpening a personal collection of words, phrases and quotes. You browse it, star favourites and drill the words until they stick. Several users share one collection, and each keeps their own stars and scores.
+<p align="center">
+  <a href="https://github.com/0x2DF/Whetstone/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/0x2DF/Whetstone/ci.yml?branch=main&style=for-the-badge&label=CI"></a>
+  <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=for-the-badge&logo=typescript&logoColor=white">
+  <img alt="Angular 22" src="https://img.shields.io/badge/Angular-22-dd0031?style=for-the-badge&logo=angular&logoColor=white">
+  <img alt="Node 26" src="https://img.shields.io/badge/Node-26-5fa04e?style=for-the-badge&logo=node.js&logoColor=white">
+  <img alt="PostgreSQL 18" src="https://img.shields.io/badge/Postgres-18-336791?style=for-the-badge&logo=postgresql&logoColor=white">
+</p>
 
-Further reading: [Plan](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) · [Design](docs/DESIGN.md)
+<p align="center">
+  <b>A mobile-friendly web app for sharpening a collection of words, phrases and quotes.</b><br>
+  Browse it, star favourites and drill the words until they stick.<br>
+  Several users share one collection, and each keeps their own stars and scores.
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#setup">Setup</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#android-app-sdk-build">Android app</a> ·
+  <a href="#under-the-hood">Under the hood</a>
+</p>
+
+<p align="center">
+  <img src="docs/screens/lexicon-desktop.png" alt="Lexicon on a desktop: the menu with the overall score beside one word, its definition, examples and synonyms" width="100%">
+</p>
+
+## On a phone
+
+<table>
+  <tr>
+    <td width="25%" valign="top"><img src="docs/screens/lexicon-phone.png" alt="A word with its score, definition, examples and synonyms"><br><sub><b>Lexicon.</b> One word at a time. Swipe for the next.</sub></td>
+    <td width="25%" valign="top"><img src="docs/screens/practice-clue.png" alt="Practice clue with the answer blanked out of the example"><br><sub><b>Practice.</b> The word is masked in every clue.</sub></td>
+    <td width="25%" valign="top"><img src="docs/screens/practice-result.png" alt="A correct answer with the new word score and total"><br><sub><b>Result.</b> Right adds a point, wrong takes one.</sub></td>
+    <td width="25%" valign="top"><img src="docs/screens/phraseology-phone.png" alt="A quote in dark mode, marked as having an unverified author"><br><sub><b>Phraseology.</b> Unconfirmed authors are marked. Shown in dark mode.</sub></td>
+  </tr>
+</table>
 
 ## Features
 
-- **Lexicon:** one word at a time with its definition, examples and synonyms, and a button that reads the word aloud.
-- **Phraseology:** phrases and quotes with author and interpretation; unconfirmed authors are marked.
-- **Navigate:** swipe on a phone; arrow keys or click on a desktop, with `/` to search.
-- **Search:** suggestions appear as you type, with matching letters highlighted.
-- **Filters:** show starred entries only, or hide the word or its meaning and reveal it when ready. Each view remembers them.
-- **Practice:** type the hidden word. Lower-scored words come up more often.
-- **Scores:** a score for each word and an overall score for each user.
-- **Manage:** add and edit words and phrases. Only the administrator deletes them.
-- **Appearance:** light or dark, following the device.
-- **Android app:** an offline copy that runs entirely on the phone.
-
-## Stack
-
-| Layer | Technology |
+| Feature | What it does |
 | --- | --- |
-| Front end | Angular, Angular Material |
-| API | Express on Node 26, TypeScript |
-| Database | PostgreSQL |
-| Android app | The web app packaged with Capacitor |
-| Hosting | Docker Compose on a home PC, with Caddy for HTTPS on the home Wi-Fi |
+| **Lexicon** | One word at a time with its definition, examples and synonyms, and a button that reads the word aloud |
+| **Phraseology** | Phrases and quotes with author and interpretation; unconfirmed authors are marked |
+| **Navigate** | Swipe on a phone; arrow keys or click on a desktop, with `/` to search |
+| **Search** | Suggestions appear as you type, with matching letters highlighted |
+| **Filters** | Show starred entries only, or hide the word or its meaning and reveal it when ready. Each view remembers them |
+| **Practice** | Type the hidden word. Lower-scored words come up more often |
+| **Scores** | A score for each word and an overall score for each user |
+| **Manage** | Add and edit words and phrases. Only the administrator deletes them |
+| **Appearance** | Light or dark, following the device |
+| **Android app** | An offline copy that runs entirely on the phone |
+
+<p align="center">
+  <img src="docs/screens/search-dark.png" alt="Search suggestions in dark mode, with the typed letters highlighted in a word and in a definition" width="80%">
+</p>
+
+## How practice works
+
+1. **Draw.** A word is picked at random, weighted towards low scores: a word with score _s_ has weight 1 / (1 + _s_).
+2. **Clue.** You see its definition, examples and synonyms, with the word itself blanked out.
+3. **Answer.** Type the word. Case, spaces, accents and punctuation are ignored; spelling is not.
+4. **Score.** A right answer adds one point to the word and to your total, a wrong one takes one away. A word's score stays between 0 and 100.
 
 ## Setup
 
@@ -258,3 +296,40 @@ The script's tests do not touch the app or your data:
 ```powershell
 python -m unittest discover -s scripts
 ```
+
+## Under the hood
+
+```mermaid
+flowchart LR
+    Browser["Phone or desktop browser"] -->|"HTTPS on the home Wi-Fi"| Caddy
+    subgraph Docker["Docker Compose on a home PC"]
+      Caddy --> App["Express: API and built Angular app"]
+      App --> DB[(PostgreSQL)]
+    end
+```
+
+| Layer | Technology |
+| --- | --- |
+| Front end | Angular, Angular Material |
+| API | Express on Node 26, TypeScript |
+| Database | PostgreSQL |
+| Android app | The web app packaged with Capacitor |
+| Hosting | Docker Compose on a home PC, with Caddy for HTTPS on the home Wi-Fi |
+
+| Path | What lives there |
+| --- | --- |
+| [`apps/web`](apps/web) | The Angular app |
+| [`apps/api`](apps/api) | The Express API |
+| [`packages/shared`](packages/shared) | Validation schemas, types, answer matching and masking, used by both |
+| [`db`](db) | Database setup and migrations |
+| [`whetstone-apk`](whetstone-apk) | The offline Android app |
+
+- **The answer stays on the server.** Practice does not send the word until you have answered.
+- **The database enforces permissions.** The app's account cannot change users or delete words and phrases.
+- **One origin.** The same server sends the app and answers the API, so there is no CORS setup.
+
+Further reading: [Requirements](docs/Whetstone%20Overview.md) · [Plan](docs/PLAN.md) · [Architecture](docs/ARCHITECTURE.md) · [Design](docs/DESIGN.md)
+
+## Credits
+
+The banner and sign-in screen show Raphael's _The School of Athens_. The screenshots use made-up sample entries.
